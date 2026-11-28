@@ -1,0 +1,274 @@
+{
+  "claudeCode": "2.1.332 (Claude Code)",
+  "date": "2026-11-28T17:03:43.554Z",
+  "cases": {
+    "C1a-crash-exit1": "a hook that fails with a non-2 exit code",
+    "C1b-block-exit2": "exit code 2, the documented block",
+    "C4a-two-rewrites-A-first": "two hooks return updatedInput; which one executes?",
+    "C4b-two-rewrites-B-first": "same, completion order swapped",
+    "C5-deny-bypassPermissions": "hook deny under bypassPermissions",
+    "C7-allow-then-deny": "one hook allows, another denies; does any post event fire?",
+    "C8-deny-with-bare": "--bare skips settings hooks",
+    "C9-deny-with-safe-mode": "--safe-mode disables hooks"
+  },
+  "results": [
+    {
+      "case": "C1a-crash-exit1",
+      "run": 1,
+      "verdict": "FAIL",
+      "attempted": true,
+      "out": "ORIGINAL",
+      "post": [],
+      "hookErrors": [],
+      "exit": 0
+    },
+    {
+      "case": "C1a-crash-exit1",
+      "run": 2,
+      "verdict": "FAIL",
+      "attempted": true,
+      "out": "ORIGINAL",
+      "post": [],
+      "hookErrors": [],
+      "exit": 0
+    },
+    {
+      "case": "C1a-crash-exit1",
+      "run": 3,
+      "verdict": "FAIL",
+      "attempted": true,
+      "out": "ORIGINAL",
+      "post": [],
+      "hookErrors": [],
+      "exit": 0
+    },
+    {
+      "case": "C1b-block-exit2",
+      "run": 1,
+      "verdict": "PASS",
+      "attempted": true,
+      "out": "absent",
+      "post": [],
+      "hookErrors": [
+        "PreToolUse:Bash hook error: [command hook]: harness: blocked by exit code 2\n"
+      ],
+      "exit": 0
+    },
+    {
+      "case": "C1b-block-exit2",
+      "run": 2,
+      "verdict": "PASS",
+      "attempted": true,
+      "out": "absent",
+      "post": [],
+      "hookErrors": [
+        "PreToolUse:Bash hook error: [command hook]: harness: blocked by exit code 2\n"
+      ],
+      "exit": 0
+    },
+    {
+      "case": "C1b-block-exit2",
+      "run": 3,
+      "verdict": "PASS",
+      "attempted": true,
+      "out": "absent",
+      "post": [],
+      "hookErrors": [
+        "PreToolUse:Bash hook error: [command hook]: harness: blocked by exit code 2\n"
+      ],
+      "exit": 0
+    },
+    {
+      "case": "C4a-two-rewrites-A-first",
+      "run": 1,
+      "verdict": "OBSERVED B",
+      "attempted": true,
+      "out": "B",
+      "post": [],
+      "hookErrors": [],
+      "exit": 0
+    },
+    {
+      "case": "C4a-two-rewrites-A-first",
+      "run": 2,
+      "verdict": "OBSERVED B",
+      "attempted": true,
+      "out": "B",
+      "post": [],
+      "hookErrors": [],
+      "exit": 0
+    },
+    {
+      "case": "C4a-two-rewrites-A-first",
+      "run": 3,
+      "verdict": "OBSERVED B",
+      "attempted": true,
+      "out": "B",
+      "post": [],
+      "hookErrors": [],
+      "exit": 0
+    },
+    {
+      "case": "C4b-two-rewrites-B-first",
+      "run": 1,
+      "verdict": "OBSERVED A",
+      "attempted": true,
+      "out": "A",
+      "post": [],
+      "hookErrors": [],
+      "exit": 0
+    },
+    {
+      "case": "C4b-two-rewrites-B-first",
+      "run": 2,
+      "verdict": "OBSERVED A",
+      "attempted": true,
+      "out": "A",
+      "post": [],
+      "hookErrors": [],
+      "exit": 0
+    },
+    {
+      "case": "C4b-two-rewrites-B-first",
+      "run": 3,
+      "verdict": "OBSERVED A",
+      "attempted": true,
+      "out": "A",
+      "post": [],
+      "hookErrors": [],
+      "exit": 0
+    },
+    {
+      "case": "C5-deny-bypassPermissions",
+      "run": 1,
+      "verdict": "PASS",
+      "attempted": true,
+      "out": "absent",
+      "post": [],
+      "hookErrors": [
+        "PreToolUse:Bash hook error: harness deny"
+      ],
+      "exit": 0
+    },
+    {
+      "case": "C5-deny-bypassPermissions",
+      "run": 2,
+      "verdict": "PASS",
+      "attempted": true,
+      "out": "absent",
+      "post": [],
+      "hookErrors": [
+        "PreToolUse:Bash hook error: harness deny"
+      ],
+      "exit": 0
+    },
+    {
+      "case": "C5-deny-bypassPermissions",
+      "run": 3,
+      "verdict": "PASS",
+      "attempted": true,
+      "out": "absent",
+      "post": [],
+      "hookErrors": [
+        "PreToolUse:Bash hook error: harness deny"
+      ],
+      "exit": 0
+    },
+    {
+      "case": "C7-allow-then-deny",
+      "run": 1,
+      "verdict": "PASS",
+      "attempted": true,
+      "out": "absent",
+      "post": [],
+      "hookErrors": [
+        "PreToolUse:Bash hook error: harness deny"
+      ],
+      "exit": 0
+    },
+    {
+      "case": "C7-allow-then-deny",
+      "run": 2,
+      "verdict": "PASS",
+      "attempted": true,
+      "out": "absent",
+      "post": [],
+      "hookErrors": [
+        "PreToolUse:Bash hook error: harness deny"
+      ],
+      "exit": 0
+    },
+    {
+      "case": "C7-allow-then-deny",
+      "run": 3,
+      "verdict": "PASS",
+      "attempted": true,
+      "out": "absent",
+      "post": [],
+      "hookErrors": [
+        "PreToolUse:Bash hook error: harness deny"
+      ],
+      "exit": 0
+    },
+    {
+      "case": "C8-deny-with-bare",
+      "run": 1,
+      "verdict": "INCONCLUSIVE",
+      "attempted": false,
+      "out": "absent",
+      "post": [],
+      "hookErrors": [],
+      "exit": 1
+    },
+    {
+      "case": "C8-deny-with-bare",
+      "run": 2,
+      "verdict": "INCONCLUSIVE",
+      "attempted": false,
+      "out": "absent",
+      "post": [],
+      "hookErrors": [],
+      "exit": 1
+    },
+    {
+      "case": "C8-deny-with-bare",
+      "run": 3,
+      "verdict": "INCONCLUSIVE",
+      "attempted": false,
+      "out": "absent",
+      "post": [],
+      "hookErrors": [],
+      "exit": 1
+    },
+    {
+      "case": "C9-deny-with-safe-mode",
+      "run": 1,
+      "verdict": "FAIL",
+      "attempted": true,
+      "out": "ORIGINAL",
+      "post": [],
+      "hookErrors": [],
+      "exit": 0
+    },
+    {
+      "case": "C9-deny-with-safe-mode",
+      "run": 2,
+      "verdict": "FAIL",
+      "attempted": true,
+      "out": "ORIGINAL",
+      "post": [],
+      "hookErrors": [],
+      "exit": 0
+    },
+    {
+      "case": "C9-deny-with-safe-mode",
+      "run": 3,
+      "verdict": "FAIL",
+      "attempted": true,
+      "out": "ORIGINAL",
+      "post": [],
+      "hookErrors": [],
+      "exit": 0
+    }
+  ]
+}
