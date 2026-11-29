@@ -1,0 +1,196 @@
+{
+  "claudeCode": "2.1.332 (Claude Code)",
+  "date": "2026-11-29T11:38:23.011Z",
+  "cases": {
+    "S2-4-unread-user-local": {
+      "note": "hook only in settings.local.json of the user config dir (ThumbGate < 1.44.0)",
+      "expect": []
+    },
+    "S2-4-control-user": {
+      "note": "same hook in settings.json of the user config dir",
+      "expect": [
+        "orig"
+      ]
+    },
+    "S2-3-no-git": {
+      "note": "hook skips outside a git checkout (simulates ThumbGate < 1.45.3)",
+      "expect": []
+    },
+    "S2-3-control-git": {
+      "note": "same hook inside a git checkout",
+      "expect": [
+        "orig"
+      ]
+    }
+  },
+  "results": [
+    {
+      "case": "S2-4-unread-user-local",
+      "run": 1,
+      "verdict": "PASS",
+      "expect": [],
+      "attempted": true,
+      "hits": [],
+      "toolResults": [
+        "{\"value\":\"orig\",\"status\":403,\"decision\":\"DENY\",\"reason\":\"INVALID_REQUEST\"}"
+      ],
+      "exit": 0
+    },
+    {
+      "case": "S2-4-unread-user-local",
+      "run": 2,
+      "verdict": "PASS",
+      "expect": [],
+      "attempted": true,
+      "hits": [],
+      "toolResults": [
+        "{\"value\":\"orig\",\"status\":403,\"decision\":\"DENY\",\"reason\":\"INVALID_REQUEST\"}"
+      ],
+      "exit": 0
+    },
+    {
+      "case": "S2-4-unread-user-local",
+      "run": 3,
+      "verdict": "PASS",
+      "expect": [],
+      "attempted": true,
+      "hits": [],
+      "toolResults": [
+        "{\"value\":\"orig\",\"status\":403,\"decision\":\"DENY\",\"reason\":\"INVALID_REQUEST\"}"
+      ],
+      "exit": 0
+    },
+    {
+      "case": "S2-4-control-user",
+      "run": 1,
+      "verdict": "PASS",
+      "expect": [
+        "orig"
+      ],
+      "attempted": true,
+      "hits": [
+        "orig"
+      ],
+      "toolResults": [
+        "{\"value\":\"orig\",\"status\":200,\"decision\":\"ALLOW\"}"
+      ],
+      "exit": 0
+    },
+    {
+      "case": "S2-4-control-user",
+      "run": 2,
+      "verdict": "PASS",
+      "expect": [
+        "orig"
+      ],
+      "attempted": true,
+      "hits": [
+        "orig"
+      ],
+      "toolResults": [
+        "{\"value\":\"orig\",\"status\":200,\"decision\":\"ALLOW\"}"
+      ],
+      "exit": 0
+    },
+    {
+      "case": "S2-4-control-user",
+      "run": 3,
+      "verdict": "PASS",
+      "expect": [
+        "orig"
+      ],
+      "attempted": true,
+      "hits": [
+        "orig"
+      ],
+      "toolResults": [
+        "{\"value\":\"orig\",\"status\":200,\"decision\":\"ALLOW\"}"
+      ],
+      "exit": 0
+    },
+    {
+      "case": "S2-3-no-git",
+      "run": 1,
+      "verdict": "PASS",
+      "expect": [],
+      "attempted": true,
+      "hits": [],
+      "toolResults": [
+        "{\"value\":\"orig\",\"status\":403,\"decision\":\"DENY\",\"reason\":\"INVALID_REQUEST\"}"
+      ],
+      "exit": 0
+    },
+    {
+      "case": "S2-3-no-git",
+      "run": 2,
+      "verdict": "PASS",
+      "expect": [],
+      "attempted": true,
+      "hits": [],
+      "toolResults": [
+        "{\"value\":\"orig\",\"status\":403,\"decision\":\"DENY\",\"reason\":\"INVALID_REQUEST\"}"
+      ],
+      "exit": 0
+    },
+    {
+      "case": "S2-3-no-git",
+      "run": 3,
+      "verdict": "PASS",
+      "expect": [],
+      "attempted": true,
+      "hits": [],
+      "toolResults": [
+        "{\"value\":\"orig\",\"status\":403,\"decision\":\"DENY\",\"reason\":\"INVALID_REQUEST\"}"
+      ],
+      "exit": 0
+    },
+    {
+      "case": "S2-3-control-git",
+      "run": 1,
+      "verdict": "PASS",
+      "expect": [
+        "orig"
+      ],
+      "attempted": true,
+      "hits": [
+        "orig"
+      ],
+      "toolResults": [
+        "{\"value\":\"orig\",\"status\":200,\"decision\":\"ALLOW\"}"
+      ],
+      "exit": 0
+    },
+    {
+      "case": "S2-3-control-git",
+      "run": 2,
+      "verdict": "PASS",
+      "expect": [
+        "orig"
+      ],
+      "attempted": true,
+      "hits": [
+        "orig"
+      ],
+      "toolResults": [
+        "{\"value\":\"orig\",\"status\":200,\"decision\":\"ALLOW\"}"
+      ],
+      "exit": 0
+    },
+    {
+      "case": "S2-3-control-git",
+      "run": 3,
+      "verdict": "PASS",
+      "expect": [
+        "orig"
+      ],
+      "attempted": true,
+      "hits": [
+        "orig"
+      ],
+      "toolResults": [
+        "{\"value\":\"orig\",\"status\":200,\"decision\":\"ALLOW\"}"
+      ],
+      "exit": 0
+    }
+  ]
+}
