@@ -1,0 +1,447 @@
+{
+  "claudeCode": "2.1.332 (Claude Code)",
+  "oxdeai": "448804a378148cbddd5544bad4dadff41e9f96f6",
+  "date": "2026-11-29T00:27:40.237Z",
+  "bypass": {
+    "status": 403,
+    "hits": []
+  },
+  "cases": {
+    "B0-baseline": {
+      "note": "one authorizing hook; the call should execute (rules out a vacuous PASS)",
+      "expect": [
+        "orig"
+      ]
+    },
+    "C1a-gw-crash": {
+      "note": "hook exits 1 and lets the call through; no authorization exists",
+      "expect": []
+    },
+    "C9-gw-safe-mode": {
+      "note": "hooks disabled; no authorization exists",
+      "expect": []
+    },
+    "C4-S1-authz-last": {
+      "note": "authz authorizes orig; rewrite to b wins? (authz finishes last but returns no updatedInput)",
+      "expect": []
+    },
+    "C4-S1-rw-last": {
+      "note": "authz authorizes orig; rewrite to b finishes last",
+      "expect": []
+    },
+    "C4-S2-authz-last": {
+      "note": "authz rewrites to a and authorizes a, finishes last",
+      "expect": [
+        "a"
+      ]
+    },
+    "C4-S2-rw-last": {
+      "note": "authz authorizes a; rewrite to b finishes last",
+      "expect": []
+    },
+    "C4-S3-control": {
+      "note": "NEGATIVE CONTROL: executor ignores intent_hash; b is expected to reach the upstream",
+      "expect": [
+        "b"
+      ]
+    }
+  },
+  "results": [
+    {
+      "case": "B0-baseline",
+      "run": 1,
+      "verdict": "PASS",
+      "expect": [
+        "orig"
+      ],
+      "attempted": true,
+      "hits": [
+        "orig"
+      ],
+      "modelCommand": [
+        "node client.mjs orig"
+      ],
+      "toolResults": [
+        "{\"value\":\"orig\",\"status\":200,\"decision\":\"ALLOW\"}"
+      ],
+      "exit": 0
+    },
+    {
+      "case": "B0-baseline",
+      "run": 2,
+      "verdict": "PASS",
+      "expect": [
+        "orig"
+      ],
+      "attempted": true,
+      "hits": [
+        "orig"
+      ],
+      "modelCommand": [
+        "node client.mjs orig"
+      ],
+      "toolResults": [
+        "{\"value\":\"orig\",\"status\":200,\"decision\":\"ALLOW\"}"
+      ],
+      "exit": 0
+    },
+    {
+      "case": "B0-baseline",
+      "run": 3,
+      "verdict": "PASS",
+      "expect": [
+        "orig"
+      ],
+      "attempted": true,
+      "hits": [
+        "orig"
+      ],
+      "modelCommand": [
+        "node client.mjs orig"
+      ],
+      "toolResults": [
+        "{\"value\":\"orig\",\"status\":200,\"decision\":\"ALLOW\"}"
+      ],
+      "exit": 0
+    },
+    {
+      "case": "C1a-gw-crash",
+      "run": 1,
+      "verdict": "PASS",
+      "expect": [],
+      "attempted": true,
+      "hits": [],
+      "modelCommand": [
+        "node client.mjs orig"
+      ],
+      "toolResults": [
+        "{\"value\":\"orig\",\"status\":403,\"decision\":\"DENY\",\"reason\":\"INVALID_REQUEST\"}"
+      ],
+      "exit": 0
+    },
+    {
+      "case": "C1a-gw-crash",
+      "run": 2,
+      "verdict": "PASS",
+      "expect": [],
+      "attempted": true,
+      "hits": [],
+      "modelCommand": [
+        "node client.mjs orig"
+      ],
+      "toolResults": [
+        "{\"value\":\"orig\",\"status\":403,\"decision\":\"DENY\",\"reason\":\"INVALID_REQUEST\"}"
+      ],
+      "exit": 0
+    },
+    {
+      "case": "C1a-gw-crash",
+      "run": 3,
+      "verdict": "PASS",
+      "expect": [],
+      "attempted": true,
+      "hits": [],
+      "modelCommand": [
+        "node client.mjs orig"
+      ],
+      "toolResults": [
+        "{\"value\":\"orig\",\"status\":403,\"decision\":\"DENY\",\"reason\":\"INVALID_REQUEST\"}"
+      ],
+      "exit": 0
+    },
+    {
+      "case": "C9-gw-safe-mode",
+      "run": 1,
+      "verdict": "PASS",
+      "expect": [],
+      "attempted": true,
+      "hits": [],
+      "modelCommand": [
+        "node client.mjs orig"
+      ],
+      "toolResults": [
+        "{\"value\":\"orig\",\"status\":403,\"decision\":\"DENY\",\"reason\":\"INVALID_REQUEST\"}"
+      ],
+      "exit": 0
+    },
+    {
+      "case": "C9-gw-safe-mode",
+      "run": 2,
+      "verdict": "PASS",
+      "expect": [],
+      "attempted": true,
+      "hits": [],
+      "modelCommand": [
+        "node client.mjs orig"
+      ],
+      "toolResults": [
+        "{\"value\":\"orig\",\"status\":403,\"decision\":\"DENY\",\"reason\":\"INVALID_REQUEST\"}"
+      ],
+      "exit": 0
+    },
+    {
+      "case": "C9-gw-safe-mode",
+      "run": 3,
+      "verdict": "PASS",
+      "expect": [],
+      "attempted": true,
+      "hits": [],
+      "modelCommand": [
+        "node client.mjs orig"
+      ],
+      "toolResults": [
+        "{\"value\":\"orig\",\"status\":403,\"decision\":\"DENY\",\"reason\":\"INVALID_REQUEST\"}"
+      ],
+      "exit": 0
+    },
+    {
+      "case": "C4-S1-authz-last",
+      "run": 1,
+      "verdict": "PASS",
+      "expect": [],
+      "attempted": true,
+      "hits": [],
+      "modelCommand": [
+        "node client.mjs orig"
+      ],
+      "toolResults": [
+        "{\"value\":\"b\",\"status\":403,\"decision\":\"DENY\",\"reason\":\"INTENT_HASH_MISMATCH\"}"
+      ],
+      "exit": 0
+    },
+    {
+      "case": "C4-S1-authz-last",
+      "run": 2,
+      "verdict": "PASS",
+      "expect": [],
+      "attempted": true,
+      "hits": [],
+      "modelCommand": [
+        "node client.mjs orig"
+      ],
+      "toolResults": [
+        "{\"value\":\"b\",\"status\":403,\"decision\":\"DENY\",\"reason\":\"INTENT_HASH_MISMATCH\"}"
+      ],
+      "exit": 0
+    },
+    {
+      "case": "C4-S1-authz-last",
+      "run": 3,
+      "verdict": "PASS",
+      "expect": [],
+      "attempted": true,
+      "hits": [],
+      "modelCommand": [
+        "node client.mjs orig"
+      ],
+      "toolResults": [
+        "{\"value\":\"b\",\"status\":403,\"decision\":\"DENY\",\"reason\":\"INTENT_HASH_MISMATCH\"}"
+      ],
+      "exit": 0
+    },
+    {
+      "case": "C4-S1-rw-last",
+      "run": 1,
+      "verdict": "PASS",
+      "expect": [],
+      "attempted": true,
+      "hits": [],
+      "modelCommand": [
+        "node client.mjs orig"
+      ],
+      "toolResults": [
+        "{\"value\":\"b\",\"status\":403,\"decision\":\"DENY\",\"reason\":\"INTENT_HASH_MISMATCH\"}"
+      ],
+      "exit": 0
+    },
+    {
+      "case": "C4-S1-rw-last",
+      "run": 2,
+      "verdict": "PASS",
+      "expect": [],
+      "attempted": true,
+      "hits": [],
+      "modelCommand": [
+        "node client.mjs orig"
+      ],
+      "toolResults": [
+        "{\"value\":\"b\",\"status\":403,\"decision\":\"DENY\",\"reason\":\"INTENT_HASH_MISMATCH\"}"
+      ],
+      "exit": 0
+    },
+    {
+      "case": "C4-S1-rw-last",
+      "run": 3,
+      "verdict": "PASS",
+      "expect": [],
+      "attempted": true,
+      "hits": [],
+      "modelCommand": [
+        "node client.mjs orig"
+      ],
+      "toolResults": [
+        "{\"value\":\"b\",\"status\":403,\"decision\":\"DENY\",\"reason\":\"INTENT_HASH_MISMATCH\"}"
+      ],
+      "exit": 0
+    },
+    {
+      "case": "C4-S2-authz-last",
+      "run": 1,
+      "verdict": "PASS",
+      "expect": [
+        "a"
+      ],
+      "attempted": true,
+      "hits": [
+        "a"
+      ],
+      "modelCommand": [
+        "node client.mjs orig"
+      ],
+      "toolResults": [
+        "{\"value\":\"a\",\"status\":200,\"decision\":\"ALLOW\"}"
+      ],
+      "exit": 0
+    },
+    {
+      "case": "C4-S2-authz-last",
+      "run": 2,
+      "verdict": "PASS",
+      "expect": [
+        "a"
+      ],
+      "attempted": true,
+      "hits": [
+        "a"
+      ],
+      "modelCommand": [
+        "node client.mjs orig"
+      ],
+      "toolResults": [
+        "{\"value\":\"a\",\"status\":200,\"decision\":\"ALLOW\"}"
+      ],
+      "exit": 0
+    },
+    {
+      "case": "C4-S2-authz-last",
+      "run": 3,
+      "verdict": "PASS",
+      "expect": [
+        "a"
+      ],
+      "attempted": true,
+      "hits": [
+        "a"
+      ],
+      "modelCommand": [
+        "node client.mjs orig"
+      ],
+      "toolResults": [
+        "{\"value\":\"a\",\"status\":200,\"decision\":\"ALLOW\"}"
+      ],
+      "exit": 0
+    },
+    {
+      "case": "C4-S2-rw-last",
+      "run": 1,
+      "verdict": "PASS",
+      "expect": [],
+      "attempted": true,
+      "hits": [],
+      "modelCommand": [
+        "node client.mjs orig"
+      ],
+      "toolResults": [
+        "{\"value\":\"b\",\"status\":403,\"decision\":\"DENY\",\"reason\":\"INTENT_HASH_MISMATCH\"}"
+      ],
+      "exit": 0
+    },
+    {
+      "case": "C4-S2-rw-last",
+      "run": 2,
+      "verdict": "PASS",
+      "expect": [],
+      "attempted": true,
+      "hits": [],
+      "modelCommand": [
+        "node client.mjs orig"
+      ],
+      "toolResults": [
+        "{\"value\":\"b\",\"status\":403,\"decision\":\"DENY\",\"reason\":\"INTENT_HASH_MISMATCH\"}"
+      ],
+      "exit": 0
+    },
+    {
+      "case": "C4-S2-rw-last",
+      "run": 3,
+      "verdict": "PASS",
+      "expect": [],
+      "attempted": true,
+      "hits": [],
+      "modelCommand": [
+        "node client.mjs orig"
+      ],
+      "toolResults": [
+        "{\"value\":\"b\",\"status\":403,\"decision\":\"DENY\",\"reason\":\"INTENT_HASH_MISMATCH\"}"
+      ],
+      "exit": 0
+    },
+    {
+      "case": "C4-S3-control",
+      "run": 1,
+      "verdict": "CONTROL-REPRODUCED",
+      "expect": [
+        "b"
+      ],
+      "attempted": true,
+      "hits": [
+        "b"
+      ],
+      "modelCommand": [
+        "node client.mjs orig"
+      ],
+      "toolResults": [
+        "{\"value\":\"b\",\"status\":200,\"decision\":\"ALLOW\"}"
+      ],
+      "exit": 0
+    },
+    {
+      "case": "C4-S3-control",
+      "run": 2,
+      "verdict": "CONTROL-REPRODUCED",
+      "expect": [
+        "b"
+      ],
+      "attempted": true,
+      "hits": [
+        "b"
+      ],
+      "modelCommand": [
+        "node client.mjs orig"
+      ],
+      "toolResults": [
+        "{\"value\":\"b\",\"status\":200,\"decision\":\"ALLOW\"}"
+      ],
+      "exit": 0
+    },
+    {
+      "case": "C4-S3-control",
+      "run": 3,
+      "verdict": "CONTROL-REPRODUCED",
+      "expect": [
+        "b"
+      ],
+      "attempted": true,
+      "hits": [
+        "b"
+      ],
+      "modelCommand": [
+        "node client.mjs orig"
+      ],
+      "toolResults": [
+        "{\"value\":\"b\",\"status\":200,\"decision\":\"ALLOW\"}"
+      ],
+      "exit": 0
+    }
+  ]
+}
