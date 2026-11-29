@@ -44,3 +44,37 @@ Measured against the release build at `448804a` (`@oxdeai/guard` 2.0.5). `offlin
 | C4-S3 control | `b` 3/3 | ALLOW (broken executor) | control reproduced |
 
 Raw output: `results-gw.json`. Every result matches the TLA+ model. The hook-level failures (fail-open hook, hooks disabled, rewrite race) still happen; what changes is that the upstream behind the gateway is not reached without an authorization bound to the exact action. The control shows the measurement can fail: an executor that skips the intent-hash check runs `b`.
+
+## Set 2: ThumbGate production wiring gaps (Discussion #440)
+
+```bash
+node examples/claude-code-gateway-hooks/policy-check.mjs                       # case 2, executor side only, no model
+ANTHROPIC_API_KEY=... node examples/claude-code-gateway-hooks/set2.mjs 3      # cases 3 and 4, calls the model (or CLAUDE_CODE_OAUTH_TOKEN from `claude setup-token`)
+```
+
+| Case | What is replayed | Expected upstream |
+|---|---|---|
+| 2, wrong project, wrong rules | a correctly signed authorization under an unexpected `policy_id` (`policy-check.mjs`) | nothing when the gateway pins (issuer, policy_id); reached when that pair is also trusted |
+| 3, no git checkout | `authz-git` hook that skips outside a git checkout, a simulation of the bug, not ThumbGate itself | nothing; control in a git checkout: `orig` |
+| 4, hooks in an unread file | the authorizing hook only in `settings.local.json` of the user config dir | nothing; control with the hook in `settings.json`: `orig` |
+
+`set2.mjs` uses a temporary `CLAUDE_CONFIG_DIR`, so your own `~/.claude` is never read or written. A case is counted only if its control reached the upstream in every run; otherwise it is reported INCONCLUSIVE. Cases 1 and 2 were observed on Cursor, which this harness does not run.
+
+Offline result for case 2 (main build):
+
+| Authorization | Gateway trusts | Result |
+|---|---|---|
+| `demo-policy-v1` | (demo-issuer, demo-policy-v1) | ALLOW, upstream reached |
+| `other-project-policy` | (demo-issuer, demo-policy-v1) | DENY `AUTH_ISSUER_POLICY_NOT_AUTHORIZED`, nothing reached |
+| `other-project-policy` | both pairs | ALLOW, upstream reached |
+
+The executor catches a wrong-policy authorization only when it is configured with the exact (issuer, policy_id) pairs it accepts.
+
+Results for cases 3 and 4 (Claude Code 2.1.332, main `df62687`, 2026-11-29, 3 runs per case, raw output in `results-set2.json`):
+
+| Case | Upstream reached | Gateway |
+|---|---|---|
+| 4, hook only in the unread `settings.local.json` | nothing, 3/3 | DENY, no authorization |
+| 4, control: same hook in `settings.json` | `orig`, 3/3 | ALLOW |
+| 3, hook skips outside a git checkout | nothing, 3/3 | DENY, no authorization |
+| 3, control: same hook inside a git checkout | `orig`, 3/3 | ALLOW |
