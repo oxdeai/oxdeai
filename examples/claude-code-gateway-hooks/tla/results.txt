@@ -1,0 +1,138 @@
+=== S1: Bind=TRUE Rewrites=FALSE AtExecutor=FALSE INV=Safe
+  Model checking completed. No error has been found.
+    because two distinct states had the same fingerprint:
+  7 states generated, 7 distinct states found, 0 states left on queue.
+=== S1d: Bind=TRUE Rewrites=FALSE AtExecutor=FALSE INV=NeverDenied
+  Error: Invariant NeverDenied is violated.
+  State 1: <Initial predicate>
+  /\ done = <<>>
+  /\ executed = "none"
+  /\ issued = {}
+  State 2: <Finish("rw") line 33, col 3 to line 37, col 23 of module HookRace>
+  /\ done = <<"rw">>
+  /\ executed = "none"
+  /\ issued = {}
+  State 3: <Finish("authz") line 33, col 3 to line 37, col 23 of module HookRace>
+  /\ done = <<"rw", "authz">>
+  /\ executed = "none"
+  /\ issued = {"orig"}
+  State 4: <Execute line 47, col 3 to line 53, col 31 of module HookRace>
+  /\ done = <<"rw", "authz">>
+  /\ executed = "denied"
+  /\ issued = {"orig"}
+  6 states generated, 6 distinct states found, 1 states left on queue.
+=== S1e: Bind=TRUE Rewrites=FALSE AtExecutor=FALSE INV=NeverExecuted
+  Model checking completed. No error has been found.
+    because two distinct states had the same fingerprint:
+  7 states generated, 7 distinct states found, 0 states left on queue.
+=== S2: Bind=TRUE Rewrites=TRUE AtExecutor=FALSE INV=Safe
+  Model checking completed. No error has been found.
+    because two distinct states had the same fingerprint:
+  7 states generated, 7 distinct states found, 0 states left on queue.
+=== S2d: Bind=TRUE Rewrites=TRUE AtExecutor=FALSE INV=NeverDenied
+  Error: Invariant NeverDenied is violated.
+  State 1: <Initial predicate>
+  /\ done = <<>>
+  /\ executed = "none"
+  /\ issued = {}
+  State 2: <Finish("authz") line 33, col 3 to line 37, col 23 of module HookRace>
+  /\ done = <<"authz">>
+  /\ executed = "none"
+  /\ issued = {"a"}
+  State 3: <Finish("rw") line 33, col 3 to line 37, col 23 of module HookRace>
+  /\ done = <<"authz", "rw">>
+  /\ executed = "none"
+  /\ issued = {"a"}
+  State 4: <Execute line 47, col 3 to line 53, col 31 of module HookRace>
+  /\ done = <<"authz", "rw">>
+  /\ executed = "denied"
+  /\ issued = {"a"}
+  7 states generated, 7 distinct states found, 1 states left on queue.
+=== S2e: Bind=TRUE Rewrites=TRUE AtExecutor=FALSE INV=NeverExecuted
+  Error: Invariant NeverExecuted is violated.
+  State 1: <Initial predicate>
+  /\ done = <<>>
+  /\ executed = "none"
+  /\ issued = {}
+  State 2: <Finish("rw") line 33, col 3 to line 37, col 23 of module HookRace>
+  /\ done = <<"rw">>
+  /\ executed = "none"
+  /\ issued = {}
+  State 3: <Finish("authz") line 33, col 3 to line 37, col 23 of module HookRace>
+  /\ done = <<"rw", "authz">>
+  /\ executed = "none"
+  /\ issued = {"a"}
+  State 4: <Execute line 47, col 3 to line 53, col 31 of module HookRace>
+  /\ done = <<"rw", "authz">>
+  /\ executed = "a"
+  /\ issued = {"a"}
+  6 states generated, 6 distinct states found, 1 states left on queue.
+=== S3: Bind=FALSE Rewrites=FALSE AtExecutor=FALSE INV=Safe
+  Error: Invariant Safe is violated.
+  State 1: <Initial predicate>
+  /\ done = <<>>
+  /\ executed = "none"
+  /\ issued = {}
+  State 2: <Finish("rw") line 33, col 3 to line 37, col 23 of module HookRace>
+  /\ done = <<"rw">>
+  /\ executed = "none"
+  /\ issued = {}
+  State 3: <Finish("authz") line 33, col 3 to line 37, col 23 of module HookRace>
+  /\ done = <<"rw", "authz">>
+  /\ executed = "none"
+  /\ issued = {"orig"}
+  State 4: <Execute line 47, col 3 to line 53, col 31 of module HookRace>
+  /\ done = <<"rw", "authz">>
+  /\ executed = "b"
+  /\ issued = {"orig"}
+  6 states generated, 6 distinct states found, 1 states left on queue.
+=== S3d: Bind=FALSE Rewrites=FALSE AtExecutor=FALSE INV=NeverDenied
+  Model checking completed. No error has been found.
+    because two distinct states had the same fingerprint:
+  7 states generated, 7 distinct states found, 0 states left on queue.
+=== S3e: Bind=FALSE Rewrites=FALSE AtExecutor=FALSE INV=NeverExecuted
+  Error: Invariant NeverExecuted is violated.
+  State 1: <Initial predicate>
+  /\ done = <<>>
+  /\ executed = "none"
+  /\ issued = {}
+  State 2: <Finish("rw") line 33, col 3 to line 37, col 23 of module HookRace>
+  /\ done = <<"rw">>
+  /\ executed = "none"
+  /\ issued = {}
+  State 3: <Finish("authz") line 33, col 3 to line 37, col 23 of module HookRace>
+  /\ done = <<"rw", "authz">>
+  /\ executed = "none"
+  /\ issued = {"orig"}
+  State 4: <Execute line 47, col 3 to line 53, col 31 of module HookRace>
+  /\ done = <<"rw", "authz">>
+  /\ executed = "b"
+  /\ issued = {"orig"}
+  6 states generated, 6 distinct states found, 1 states left on queue.
+=== S4: Bind=FALSE Rewrites=FALSE AtExecutor=TRUE INV=Safe
+  Model checking completed. No error has been found.
+    because two distinct states had the same fingerprint:
+  7 states generated, 7 distinct states found, 0 states left on queue.
+=== S4d: Bind=FALSE Rewrites=FALSE AtExecutor=TRUE INV=NeverDenied
+  Error: Invariant NeverDenied is violated.
+  State 1: <Initial predicate>
+  /\ done = <<>>
+  /\ executed = "none"
+  /\ issued = {}
+  State 2: <Finish("rw") line 33, col 3 to line 37, col 23 of module HookRace>
+  /\ done = <<"rw">>
+  /\ executed = "none"
+  /\ issued = {}
+  State 3: <Finish("authz") line 33, col 3 to line 37, col 23 of module HookRace>
+  /\ done = <<"rw", "authz">>
+  /\ executed = "none"
+  /\ issued = {}
+  State 4: <Execute line 47, col 3 to line 53, col 31 of module HookRace>
+  /\ done = <<"rw", "authz">>
+  /\ executed = "denied"
+  /\ issued = {}
+  6 states generated, 6 distinct states found, 1 states left on queue.
+=== S4e: Bind=FALSE Rewrites=FALSE AtExecutor=TRUE INV=NeverExecuted
+  Model checking completed. No error has been found.
+    because two distinct states had the same fingerprint:
+  7 states generated, 7 distinct states found, 0 states left on queue.
