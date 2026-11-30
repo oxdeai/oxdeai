@@ -1,7 +1,7 @@
 # OxDeAI Governance
 
 **Status:** Working governance model for OxDeAI v1  
-**Last updated:** 2026-06-04
+**Last updated:** 2026-11-30
 
 This document describes how OxDeAI is governed: who decides what, how decisions are made, and how the project relates to contributors, adopters, security reviewers, and the broader execution-time authorization community.
 
@@ -10,7 +10,7 @@ OxDeAI is still early. This governance model reflects the project’s current st
 - discovery before implementation
 - decisions pinned upstream in specs or audit documents
 - conformance-driven claims
-- conservative documentationf
+- conservative documentation
 - named residual risks
 
 ---
@@ -182,9 +182,52 @@ Possible future stages include:
 
 ### Maintainer expansion
 
-If additional contributors demonstrate sustained technical judgment and alignment with the project’s discipline, they may be added as maintainers.
+Contributors can become reviewers and then maintainers through the path in §5.1. Authority is based on contribution quality, protocol understanding and adherence to the documented process, and is granted per scope.
 
-Maintainer authority would be based on contribution quality, protocol understanding, and adherence to the documented process.
+### 5.1 Roles and how to reach them
+
+The current holders of each role are listed in `MAINTAINERS.md`. Scopes map to paths in `.github/CODEOWNERS`.
+
+| Role | Can | Cannot |
+|---|---|---|
+| Contributor | open issues and pull requests, review, propose vectors and spec changes | merge, release, see private advisories |
+| Reviewer (per scope) | give a required review on pull requests in their scope; triage issues and apply labels | merge to `main`, release, publish to npm, see private advisories |
+| Maintainer | merge pull requests that have the required reviews; approve changes in their scopes | publish to npm or create release tags, until §5.3 says otherwise |
+| Lead maintainer | everything above; releases and npm publication; final decision under §3.1 | |
+
+**Contributor to reviewer.** All of the following, within one scope:
+
+- at least 5 merged pull requests in the scope, over at least 3 months;
+- at least 10 substantive reviews or issue analyses (a reproduction, a falsification criterion, a spec reference), in any scope;
+- commits signed and DCO signed-off (`CONTRIBUTING.md` §3), and two-factor authentication on the GitHub account;
+- nomination by a maintainer, or a self-nomination that a maintainer seconds, as a pull request to `MAINTAINERS.md` open for 7 days.
+
+**Reviewer to maintainer.** All of the following:
+
+- at least 6 months as a reviewer, with reviews that applied the discipline in §3.1 (discovery first, decisions pinned upstream, claims tied to evidence);
+- at least one change in a protocol or conformance scope carried from issue to merge, with spec, vectors and audit updated;
+- approval by the lead maintainer, recorded in a pull request to `MAINTAINERS.md` open for 14 days for public comment.
+
+The thresholds are minimums, not entitlements. A nomination can be declined, with the reason stated in the pull request.
+
+### 5.2 Security roles
+
+Access to private security advisories is separate from the roles above. It is granted only to maintainers with at least 3 months in the role, by the lead maintainer, and recorded in `MAINTAINERS.md`.
+
+A reporter of an open advisory is credited and may be a collaborator on it, may propose and review the fix, but does not approve the fix and does not publish the advisory. The same applies to anyone with an undisclosed interest in the affected component (§11).
+
+### 5.3 Safeguards
+
+- `main` requires a pull request, passing CI and signed commits.
+- Once a second maintainer exists, pull requests in protocol, conformance, verification, release and security scopes require a review from a code owner other than the author, and branch protection enforces it.
+- Release tags and npm publication stay with the lead maintainer until publishing uses trusted publishing (OIDC) with provenance and a release requires two maintainers.
+- Repository and organization admin rights are not part of any role above.
+
+### 5.4 Inactivity and removal
+
+A reviewer or maintainer with no review, merge or issue activity for 6 months moves to emeritus in `MAINTAINERS.md`, after a notice in a pull request. They can return through the same nomination.
+
+Roles can be removed for a breach of `CODE_OF_CONDUCT.md`, of the security process in `SECURITY.md`, or of §11, by the lead maintainer, with the reason recorded in the pull request that changes `MAINTAINERS.md`.
 
 ### Core team
 
@@ -404,7 +447,7 @@ Current state:
 * Apache-2.0 licensed
 * BDFL with documented discipline
 * no foundation governance yet
-* no maintainer committee yet
+* no maintainer committee yet; a contributor, reviewer and maintainer path is defined in §5.1 and current holders are listed in `MAINTAINERS.md`
 * no independent security review yet
 * external engagement beginning
 * protocol decisions constrained by specs, audit, vectors, and fail-closed invariants

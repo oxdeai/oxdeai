@@ -494,6 +494,8 @@ Contributors are credited through:
 
 A separate `CONTRIBUTORS.md` may be added if the contributor base grows.
 
+Sustained contributors can become reviewers and maintainers. The path, the criteria and the rights of each role are in `GOVERNANCE.md` §5; current holders are in `MAINTAINERS.md`.
+
 ---
 
 ## 12. Questions
