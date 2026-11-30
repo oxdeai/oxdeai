@@ -1,0 +1,55 @@
+# Scopes and roles: MAINTAINERS.md and GOVERNANCE.md §5.
+# Later rules take precedence. Add a reviewer next to @AngeYobo on the
+# scope they hold; do not remove @AngeYobo from release and security.
+
+*                                   @AngeYobo
+
+# docs
+/docs/                              @AngeYobo
+/examples/                          @AngeYobo
+/website/                           @AngeYobo
+
+# spec
+/docs/spec/                         @AngeYobo
+/SPEC.md                            @AngeYobo
+
+# conformance
+/docs/spec/test-vectors/            @AngeYobo
+/packages/conformance/              @AngeYobo
+/go-harness/                        @AngeYobo
+/python-harness/                    @AngeYobo
+/scripts/conformance/               @AngeYobo
+/scripts/corpus/                    @AngeYobo
+
+# verification
+/packages/core/src/verification/    @AngeYobo
+/packages/core/src/crypto/          @AngeYobo
+/packages/core/src/snapshot/        @AngeYobo
+/packages/core/src/replay/          @AngeYobo
+
+# engine
+/packages/core/src/policy/          @AngeYobo
+/packages/core/src/delegation/      @AngeYobo
+/packages/core/src/determinism/     @AngeYobo
+
+# guard and gateway
+/packages/guard/                    @AngeYobo
+/packages/sdk/                      @AngeYobo
+/scripts/pep-gateway.mjs            @AngeYobo
+
+# adapters
+/packages/langgraph/                @AngeYobo
+/packages/openai-agents/            @AngeYobo
+/packages/crewai/                   @AngeYobo
+/packages/autogen/                  @AngeYobo
+/packages/openclaw/                 @AngeYobo
+/packages/sift/                     @AngeYobo
+
+# release and security (lead maintainer always required)
+/.github/                           @AngeYobo
+/scripts/release-2.0/               @AngeYobo
+/scripts/release-preflight.mjs      @AngeYobo
+/security/                          @AngeYobo
+/SECURITY.md                        @AngeYobo
+/GOVERNANCE.md                      @AngeYobo
+/MAINTAINERS.md                     @AngeYobo
