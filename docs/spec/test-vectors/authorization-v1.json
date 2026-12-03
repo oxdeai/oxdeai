@@ -137,7 +137,7 @@
     },
     {
       "id": "auth-expiry-wins-over-expires-at",
-      "description": "expiry precedence: expiry is expired (1712447100 < now=1712448050), expires_at is valid (9999999999); verifier MUST use expiry, not expires_at",
+      "description": "expiry/expires_at conflict: both present and different (expiry 1712447100 is expired at now=1712448050, expires_at 9999999999 is not); determined at step 5 by AUTH_SIGNATURE_INVALID (authorization-v1.md §5 Expiry field resolution rule 5); expiry still governs the expiry check, so AUTH_EXPIRED is also reported and expires_at never validates the artifact",
       "artifact": {
         "version": "AuthorizationV1",
         "auth_id": "auth-expiry-precedence-1",
@@ -160,7 +160,7 @@
       },
       "expected": {
         "decision": "DENY",
-        "error": "EXPIRED"
+        "error": "INVALID_SIGNATURE"
       }
     },
     {
