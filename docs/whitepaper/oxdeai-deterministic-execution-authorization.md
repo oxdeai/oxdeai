@@ -475,7 +475,7 @@ The protocol defines two wire encodings of `AuthorizationV1`. Both encode the sa
 
 The algorithm identifiers are matched case-exactly. An artifact declaring `EdDSA` or `ED25519` is rejected (`AUTH_ALG_UNSUPPORTED`); the conformance suite includes vectors that enforce this case-exact rejection. This strictness is deliberate: permitting case-insensitive algorithm matching would expand the set of accepted artifacts in a way that conformant implementations might handle divergently, violating G5.
 
-When an artifact carries both `expiry` and `expires_at`, `expiry` takes precedence. The conformance suite includes a vector (`auth-expiry-wins-over-expires-at`) that locks this precedence: an artifact with an expired `expiry` and a valid `expires_at` must be rejected as expired. An implementation that incorrectly preferred `expires_at` would accept the artifact and fail the vector. This precedence rule eliminates an ambiguity that would otherwise allow two implementations to disagree about an artifact carrying both fields.
+When an artifact carries both `expiry` and `expires_at`, `expiry` takes precedence. When the two differ, the artifact is rejected at step 5 with `AUTH_SIGNATURE_INVALID`, and an expired `expiry` also yields `AUTH_EXPIRED`. The conformance suite includes a vector (`auth-expiry-wins-over-expires-at`) that locks this: an artifact with an expired `expiry` and a valid `expires_at` must be rejected, with `AUTH_SIGNATURE_INVALID` as the determining code. An implementation that ignored the conflict and used `expires_at` for the expiry check would accept the artifact and fail the vector. This precedence rule eliminates an ambiguity that would otherwise allow two implementations to disagree about an artifact carrying both fields.
 
 ### 6.4 The signing preimage and binding semantics
 
@@ -1325,9 +1325,10 @@ artifact.
 | `DelegationV1` | `OXDEAI_DELEGATION_V1\n` |
 | `SignedKRLV1` | `OXDEAI_KRL_V1\n` |
 
-**Precedence rule.** When both `expiry` and `expires_at` are present, `expiry`
-governs. An artifact with expired `expiry` and valid `expires_at` is rejected as
-expired (vector `auth-expiry-wins-over-expires-at`, Appendix C).
+**Precedence rule.** When both `expiry` and `expires_at` are present and differ,
+the artifact is rejected at step 5 with `AUTH_SIGNATURE_INVALID`; `expiry` still
+governs the expiry check, so an expired `expiry` also yields `AUTH_EXPIRED`
+(vector `auth-expiry-wins-over-expires-at`, Appendix C).
 
 ---
 
@@ -1445,7 +1446,7 @@ Covered cases include:
 | `authorization-sig-007` | Expired → `AUTH_EXPIRED` |
 | `authorization-sig-008` | Replay → `AUTH_REPLAY` |
 | `authorization-sig-009`, `-011`, `-012` | Algorithm rejection (`EdDSA`/`ED25519`/unsupported) → `AUTH_ALG_UNSUPPORTED` |
-| `auth-expiry-wins-over-expires-at` | `expiry`/`expires_at` precedence (expired `expiry` + valid `expires_at` → expired) |
+| `auth-expiry-wins-over-expires-at` | `expiry`/`expires_at` conflict (expired `expiry` + valid `expires_at` → `AUTH_SIGNATURE_INVALID` at step 5, `AUTH_EXPIRED` also reported) |
 | `auth-intent-mismatch`, `auth-intent-action-match-1` | Intent binding via independent `intent_hash` derivation from `proposed_action` |
 | `pb-trust-oxdeai-key-allow` | Profile B: OxDeAI key in `trustedKeySets` → ALLOW |
 | `pb-trust-provider-key-rejected` | Profile B: provider receipt key absent from `trustedKeySets` → `AUTH_KID_UNKNOWN` |

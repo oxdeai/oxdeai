@@ -77,22 +77,23 @@ function expectedAuthorizationDecision(vector: any, authVectors: any): { decisio
     requireSignatureVerification: true,
     expectedAudience: "pep-gateway.local",
     trustedAuthorizationAuthorities: VECTOR_AUTHORITIES,
+    reportPrimaryReasonCode: true,
   });
 
   if (verification.status !== "ok") {
-    if (verification.violations.some((v) => v.code === "AUTH_EXPIRED")) {
-      return { decision: "DENY", error: "EXPIRED" };
-    }
-    if (vector.state_snapshot !== undefined && !auth.state_hash) {
+    // The corpus outcome is derived from the determining code (verification-v1.md
+    // §9.1), never from another reported violation (authorization-v1.md §14).
+    const primary = verification.primaryReasonCode;
+    assert.ok(primary, `${vector.id}: invalid result without primaryReasonCode`);
+    if (primary === "AUTH_MISSING_FIELD" && vector.state_snapshot !== undefined && !auth.state_hash) {
       return { decision: "DENY", error: "STATE_HASH_MISSING" };
     }
-    if (verification.violations.some((v) => v.code === "AUTH_KID_UNKNOWN")) {
-      return { decision: "DENY", error: "UNKNOWN_KID" };
-    }
-    if (verification.violations.some((v) => v.code === "AUTH_SIGNATURE_INVALID")) {
-      return { decision: "DENY", error: "INVALID_SIGNATURE" };
-    }
-    return { decision: "DENY", error: verification.violations[0]?.code ?? "AUTHORIZATION_INVALID" };
+    const corpusError: Record<string, string> = {
+      AUTH_EXPIRED: "EXPIRED",
+      AUTH_KID_UNKNOWN: "UNKNOWN_KID",
+      AUTH_SIGNATURE_INVALID: "INVALID_SIGNATURE",
+    };
+    return { decision: "DENY", error: corpusError[primary] ?? primary };
   }
 
   const expectedIntentHash = vector.proposed_action !== undefined

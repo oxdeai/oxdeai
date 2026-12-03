@@ -37,6 +37,11 @@ function verifyAuth(auth, keys, expectedIntentHash, stateSnapshot) {
   if (auth.version !== "AuthorizationV1") return { decision: "DENY", error: "VERSION_MISMATCH" };
   if (auth.decision !== "ALLOW") return { decision: "DENY", error: "DECISION_DENY" };
   const now = 1712448050; // fixed for determinism
+  // Expiry field resolution rule 5 (authorization-v1.md §5): conflicting
+  // expiry/expires_at is decided at step 5, before the expiry check at step 11.
+  if (auth.expiry !== undefined && auth.expires_at !== undefined && auth.expiry !== auth.expires_at) {
+    return { decision: "DENY", error: "INVALID_SIGNATURE" };
+  }
   if (auth.expiry <= now) return { decision: "DENY", error: "EXPIRED" };
   if (expectedIntentHash && auth.intent_hash !== expectedIntentHash) {
     return { decision: "DENY", error: "INTENT_HASH_MISMATCH" };

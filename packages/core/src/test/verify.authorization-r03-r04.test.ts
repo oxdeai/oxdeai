@@ -108,6 +108,21 @@ test("R-03: nested conflicting signed expiry/expires_at is rejected; signed expi
   assert.equal(r.status, "invalid");
   assert.ok(r.codes.includes("AUTH_SIGNATURE_INVALID") && r.codes.includes("AUTH_EXPIRED"), JSON.stringify(r.codes));
 });
+test("SG-013: expiry/expires_at conflict is determined at step 5 in both shapes, with or without expiry passed", () => {
+  const primary = (a: AuthorizationV1) => {
+    const r = verifyAuthorization(a, { ...OPTS, reportPrimaryReasonCode: true });
+    assert.equal(r.status, "invalid");
+    return (r as { primaryReasonCode?: string }).primaryReasonCode;
+  };
+  // differing, expiry expired: AUTH_EXPIRED is also reported but does not determine
+  assert.equal(primary(nestedB({ expiry: NOW - 100, expires_at: NOW + 9999 })), "AUTH_SIGNATURE_INVALID", "nested, expiry expired");
+  assert.equal(primary(flatA({ expiry: NOW - 100 }, { expires_at: NOW + 9999 })), "AUTH_SIGNATURE_INVALID", "flat, expiry expired");
+  // differing, both in the future
+  assert.equal(primary(nestedB({ expiry: NOW + 60, expires_at: NOW + 9999 })), "AUTH_SIGNATURE_INVALID", "nested, both valid");
+  // equal and expired: no conflict, expiry decides
+  assert.equal(primary(nestedB({ expiry: NOW - 100, expires_at: NOW - 100 })), "AUTH_EXPIRED", "nested, equal expired");
+  assert.equal(primary(flatA({ expiry: NOW - 100 }, { expires_at: NOW - 100 })), "AUTH_EXPIRED", "flat, equal expired");
+});
 test("R-03: missing expiry and expires_at is rejected", () => {
   assertRejected(nestedB({}), "AUTH_MISSING_FIELD", "nested none");
 });
