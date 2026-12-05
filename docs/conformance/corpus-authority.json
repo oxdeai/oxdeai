@@ -189,7 +189,7 @@
           "generated": false
         }
       ],
-      "status": "normative",
+      "status": "supplemental",
       "semanticScope": "AuthorizationV1 step-pair precedence (verification-v1.md §5 reference sequence, §9.1 determining code): two-defect pairs 2/4, 4/6, 6/7, 7/8, 7/9, 9/10, 11/12 (SG-020), single-defect steps 1, 3 and 16 (SG-015), now == expiry, and the flat signature shape (G-16). expected.determining_code and expected.step are fixed by step order. Conformance compares the verdict and the determining code only.",
       "spec": "docs/spec/verification/verification-v1.md",
       "consumers": [
@@ -201,7 +201,7 @@
           "runtime": "TypeScript",
           "execution": "default-ci",
           "role": "verifier",
-          "notes": "Core verifyAuthorization over all 15 cases: verdict, and primaryReasonCode (reportPrimaryReasonCode: true) equal to expected.determining_code (ALLOW cases report no violations). Also asserts byte-identity with the generator. TypeScript reference only."
+          "notes": "Core verifyAuthorization over all 14 cases: verdict, and primaryReasonCode (reportPrimaryReasonCode: true) equal to expected.determining_code (ALLOW cases report no violations). Also asserts byte-identity with the generator. TypeScript reference only."
         },
         {
           "representation": "docs/spec/test-vectors/authorization-precedence-pairs-v1.json",
