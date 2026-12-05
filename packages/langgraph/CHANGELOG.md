@@ -11,6 +11,17 @@ This project follows Semantic Versioning.
 
 ---
 
+## [Unreleased]
+
+### Added
+
+- Optional `@oxdeai/langgraph/native` LangChain v1 `wrapToolCall` middleware,
+  pinned real-`createAgent` integration tests and an offline runnable example.
+- Verified-argument dispatch and a pre-dispatch authorization deadline, including
+  late-completion blocking. Existing shape adapter and protocol are unchanged.
+- Explicit native limits and an application-operation idempotency matrix;
+  independent authorizations do not imply business exactly-once execution.
+
 ## [2.0.1] - 2026-11-18
 
 Requires `@oxdeai/guard ^2.0.5`, the Guard release that carries the ACT-1

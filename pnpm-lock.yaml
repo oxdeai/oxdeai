@@ -154,6 +154,27 @@ importers:
 
   examples/gpu-guard: {}
 
+  examples/langchain-native:
+    dependencies:
+      '@langchain/core':
+        specifier: 1.5.2
+        version: 1.5.2(openai@6.36.0(ws@8.23.0)(zod@4.6.7))(ws@8.23.0)
+      '@oxdeai/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@oxdeai/langgraph':
+        specifier: workspace:*
+        version: link:../../packages/langgraph
+      '@oxdeai/sdk':
+        specifier: workspace:*
+        version: link:../../packages/sdk
+      langchain:
+        specifier: 1.6.10
+        version: 1.6.10(@langchain/core@1.5.2(openai@6.36.0(ws@8.23.0)(zod@4.6.7))(ws@8.23.0))(openai@6.36.0(ws@8.23.0)(zod@4.6.7))(ws@8.23.0)
+      zod:
+        specifier: 4.6.7
+        version: 4.6.7
+
   examples/langgraph:
     dependencies:
       '@langchain/core':
@@ -399,9 +420,18 @@ importers:
         specifier: workspace:^2.0.5
         version: link:../guard
     devDependencies:
+      '@langchain/core':
+        specifier: 1.5.2
+        version: 1.5.2(openai@6.36.0(ws@8.23.0)(zod@4.6.7))(ws@8.23.0)
       '@oxdeai/sdk':
         specifier: workspace:*
         version: link:../sdk
+      langchain:
+        specifier: 1.6.10
+        version: 1.6.10(@langchain/core@1.5.2(openai@6.36.0(ws@8.23.0)(zod@4.6.7))(ws@8.23.0))(openai@6.36.0(ws@8.23.0)(zod@4.6.7))(ws@8.23.0)
+      zod:
+        specifier: 4.6.7
+        version: 4.6.7
 
   packages/openai-agents:
     dependencies:
@@ -463,6 +493,9 @@ packages:
 
   '@cfworker/json-schema@4.1.1':
     resolution: {integrity: sha512-gAmrUZSGtKc3AiBL71iNWxDsyUC5uMaKKGdvzYsBoTW/xi42JQHl7eKV2OYzCUqvc+D2RCcf7EXY2iCyFIk6og==}
+
+  '@cfworker/json-schema@4.1.8':
+    resolution: {integrity: sha512-VwbbNDbsYFimYnp9xSdm37HwWj8EAomlWWdPB37wzxUF6CREMB5jXvJB2+/EwLiOVmbyotefzWekLWCwVhMM8Q==}
 
   '@cspotcode/source-map-support@0.8.1':
     resolution: {integrity: sha512-IchNf6dN4tHoMFIn/7OE8LWZ19Y6q/67Bmf6vnGREv8RSbBVb9LPJxEcnwrcwX6ixSvaiGoomAUvu4YSxXrVgw==}
@@ -647,11 +680,33 @@ packages:
     resolution: {integrity: sha512-i8rDC83BpItxChCw4Lf+6tAr+k+OUcbirc5ZkrhI9ywYWmvxegUljLGOGYvtJNTbEAIFkhYIODPE5QRqyjF6sA==}
     engines: {node: '>=20'}
 
+  '@langchain/core@1.5.2':
+    resolution: {integrity: sha512-qWVSMSnLu/7VQP0vqGCO+rj62LYONOZw1Yhy7pfN7WTOhyx827FSANvexFYQs64Cq8j2dQg8GiGHcBKpnrrB2w==}
+    engines: {node: '>=20'}
+
   '@langchain/langgraph-checkpoint@1.0.2':
     resolution: {integrity: sha512-F4E5Tr0nt8FGghgdscJtHw+ABzChOHeI80R7Y1pjIHdiJom6c2ieo76vL+FWiny80JmoGqhrVAEIWrw0cXKPxg==}
     engines: {node: '>=18'}
     peerDependencies:
       '@langchain/core': ^1.1.44
+
+  '@langchain/langgraph-checkpoint@1.2.3':
+    resolution: {integrity: sha512-7pjMUAA23SgENm4kyrPACmvjh+hVb/dT9nutYlCWEErhZTPbBZe0KWcuAA62ZU+Xqopu7r/wDNxGjRXCrpYFVA==}
+    engines: {node: '>=18'}
+    peerDependencies:
+      '@langchain/core': ^1.1.48
+
+  '@langchain/langgraph-sdk@1.17.0':
+    resolution: {integrity: sha512-m6fAzU7N5yXyG+9QY3A/92tXiT8KXj2hz2wa0XpC7h6DLg0ynNjaVHeyZPxyAd5ioEw9ylUabreSdE7HrZt5Ag==}
+    peerDependencies:
+      '@langchain/core': ^1.3.2
+      react: ^18 || ^19
+      react-dom: ^18 || ^19
+    peerDependenciesMeta:
+      react:
+        optional: true
+      react-dom:
+        optional: true
 
   '@langchain/langgraph-sdk@1.9.1':
     resolution: {integrity: sha512-pHojybde9HoMz7ZDtyW3pgDdomAN4C0pbdgXASjccFS+S2Cqx75iZBtBUUg1A/CSer5xh9GakdIqyihxZOf7VA==}
@@ -681,8 +736,18 @@ packages:
       zod-to-json-schema:
         optional: true
 
+  '@langchain/langgraph@1.7.7':
+    resolution: {integrity: sha512-Ld4LddzssjOSQ5YCccRpToj220fY5OftDa/NRTgZpcJD+8OC5KN3hcy1E5/oZgO9CemH6SHB1Ni5HQGIeX2m1Q==}
+    engines: {node: '>=18'}
+    peerDependencies:
+      '@langchain/core': ^1.3.4
+      zod: 4.6.7
+
   '@langchain/protocol@0.0.15':
     resolution: {integrity: sha512-MllvbpMjqHevUm+v94M422mH7XKN+wGCvJRBVROTWBotEDOATYB4Ktk2UheYP859y9o2LlhtPek5t1T9eyfAbQ==}
+
+  '@langchain/protocol@0.0.21':
+    resolution: {integrity: sha512-HJS8Cd5GJ437MIrCnbrPHx0FJcluyOk5HdZzD081ap4SBzfWpAj/6AtI7fqpNSMo6VZEoEdaN9fIts8R0XR1AQ==}
 
   '@microsoft/api-extractor-model@7.33.8':
     resolution: {integrity: sha512-aIcoQggPyer3B6Ze3usz0YWC/oBwUHfRH5ETUsr+oT2BRA6SfTJl7IKPcPZkX4UR+PohowzW4uMxsvjrn8vm+w==}
@@ -1010,6 +1075,12 @@ packages:
   jsonfile@6.2.1:
     resolution: {integrity: sha512-zwOTdL3rFQ/lRdBnntKVOX6k5cKJwEc1HdilT71BWEu7J41gXIB2MRp+vxduPSwZJPWBxEzv4yH1wYLJGUHX4Q==}
 
+  langchain@1.6.10:
+    resolution: {integrity: sha512-RvbvH872Xs7/QEZ8PVBC6PGhUKVxHwNhD//Ry0tGxKT4TfQMImlxnOnQu5A+qDhLMbfBY5R8ON4oCyRSmBqaAQ==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@langchain/core': ^1.5.2
+
   langsmith@0.7.1:
     resolution: {integrity: sha512-Wjk90UjNoY5cBHMlNAC/eZx5clI8jnjBOBW8uJu8+MWBtx0QesNjsUiLtjI+I3UnrpxFFpDqGXcnhBjH654Mqg==}
     peerDependencies:
@@ -1334,6 +1405,8 @@ snapshots:
 
   '@cfworker/json-schema@4.1.1': {}
 
+  '@cfworker/json-schema@4.1.8': {}
+
   '@cspotcode/source-map-support@0.8.1':
     dependencies:
       '@jridgewell/trace-mapping': 0.3.9
@@ -1447,14 +1520,42 @@ snapshots:
       - openai
       - ws
 
+  '@langchain/core@1.5.2(openai@6.36.0(ws@8.23.0)(zod@4.6.7))(ws@8.23.0)':
+    dependencies:
+      '@cfworker/json-schema': 4.1.8
+      '@standard-schema/spec': 1.1.0
+      js-tiktoken: 1.0.21
+      langsmith: 0.7.1(openai@6.36.0(ws@8.23.0)(zod@4.6.7))(ws@8.23.0)
+      mustache: 4.2.0
+      p-queue: 6.6.2
+      zod: 4.6.7
+    transitivePeerDependencies:
+      - '@opentelemetry/api'
+      - '@opentelemetry/exporter-trace-otlp-proto'
+      - '@opentelemetry/sdk-trace-base'
+      - openai
+      - ws
+
   '@langchain/langgraph-checkpoint@1.0.2(@langchain/core@1.1.46(openai@6.36.0(ws@8.23.0)(zod@4.6.7))(ws@8.23.0))':
     dependencies:
       '@langchain/core': 1.1.46(openai@6.36.0(ws@8.23.0)(zod@4.6.7))(ws@8.23.0)
       uuid: 14.0.0
 
+  '@langchain/langgraph-checkpoint@1.2.3(@langchain/core@1.5.2(openai@6.36.0(ws@8.23.0)(zod@4.6.7))(ws@8.23.0))':
+    dependencies:
+      '@langchain/core': 1.5.2(openai@6.36.0(ws@8.23.0)(zod@4.6.7))(ws@8.23.0)
+
+  '@langchain/langgraph-sdk@1.17.0(@langchain/core@1.5.2(openai@6.36.0(ws@8.23.0)(zod@4.6.7))(ws@8.23.0))':
+    dependencies:
+      '@langchain/core': 1.5.2(openai@6.36.0(ws@8.23.0)(zod@4.6.7))(ws@8.23.0)
+      '@langchain/protocol': 0.0.21
+      '@types/json-schema': 7.0.15
+      p-queue: 9.2.0
+      p-retry: 7.1.1
+
   '@langchain/langgraph-sdk@1.9.1(openai@6.36.0(ws@8.23.0)(zod@4.6.7))(ws@8.23.0)':
     dependencies:
-      '@langchain/core': 1.1.46(openai@6.36.0(ws@8.23.0)(zod@4.6.7))(ws@8.23.0)
+      '@langchain/core': 1.5.2(openai@6.36.0(ws@8.23.0)(zod@4.6.7))(ws@8.23.0)
       '@langchain/protocol': 0.0.15
       '@types/json-schema': 7.0.15
       p-queue: 9.2.0
@@ -1489,7 +1590,21 @@ snapshots:
       - vue
       - ws
 
+  '@langchain/langgraph@1.7.7(@langchain/core@1.5.2(openai@6.36.0(ws@8.23.0)(zod@4.6.7))(ws@8.23.0))(zod@4.6.7)':
+    dependencies:
+      '@langchain/core': 1.5.2(openai@6.36.0(ws@8.23.0)(zod@4.6.7))(ws@8.23.0)
+      '@langchain/langgraph-checkpoint': 1.2.3(@langchain/core@1.5.2(openai@6.36.0(ws@8.23.0)(zod@4.6.7))(ws@8.23.0))
+      '@langchain/langgraph-sdk': 1.17.0(@langchain/core@1.5.2(openai@6.36.0(ws@8.23.0)(zod@4.6.7))(ws@8.23.0))
+      '@langchain/protocol': 0.0.21
+      '@standard-schema/spec': 1.1.0
+      zod: 4.6.7
+    transitivePeerDependencies:
+      - react
+      - react-dom
+
   '@langchain/protocol@0.0.15': {}
+
+  '@langchain/protocol@0.0.21': {}
 
   '@microsoft/api-extractor-model@7.33.8(@types/node@25.6.0)':
     dependencies:
@@ -1822,6 +1937,22 @@ snapshots:
       universalify: 2.0.1
     optionalDependencies:
       graceful-fs: 4.2.11
+
+  langchain@1.6.10(@langchain/core@1.5.2(openai@6.36.0(ws@8.23.0)(zod@4.6.7))(ws@8.23.0))(openai@6.36.0(ws@8.23.0)(zod@4.6.7))(ws@8.23.0):
+    dependencies:
+      '@langchain/core': 1.5.2(openai@6.36.0(ws@8.23.0)(zod@4.6.7))(ws@8.23.0)
+      '@langchain/langgraph': 1.7.7(@langchain/core@1.5.2(openai@6.36.0(ws@8.23.0)(zod@4.6.7))(ws@8.23.0))(zod@4.6.7)
+      '@langchain/langgraph-checkpoint': 1.2.3(@langchain/core@1.5.2(openai@6.36.0(ws@8.23.0)(zod@4.6.7))(ws@8.23.0))
+      langsmith: 0.7.1(openai@6.36.0(ws@8.23.0)(zod@4.6.7))(ws@8.23.0)
+      zod: 4.6.7
+    transitivePeerDependencies:
+      - '@opentelemetry/api'
+      - '@opentelemetry/exporter-trace-otlp-proto'
+      - '@opentelemetry/sdk-trace-base'
+      - openai
+      - react
+      - react-dom
+      - ws
 
   langsmith@0.7.1(openai@6.36.0(ws@8.23.0)(zod@4.6.7))(ws@8.23.0):
     dependencies:

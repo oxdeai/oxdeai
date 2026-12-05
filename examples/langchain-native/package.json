@@ -1,0 +1,14 @@
+{
+  "name": "@oxdeai/example-langchain-native",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node run.mjs" },
+  "dependencies": {
+    "@oxdeai/core": "workspace:*",
+    "@oxdeai/sdk": "workspace:*",
+    "@oxdeai/langgraph": "workspace:*",
+    "langchain": "1.6.10",
+    "@langchain/core": "1.5.2",
+    "zod": "4.6.7"
+  }
+}

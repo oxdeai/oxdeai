@@ -1,6 +1,7 @@
 # @oxdeai/langgraph
-Shape adapter that maps LangGraph-style tool calls to @oxdeai/guard. It registers no LangGraph hook: you call it
-from your own tool-execution code. Verification stays local and fail-closed.
+The root entry point maps LangGraph-style tool calls to @oxdeai/guard without
+registering a hook. The additive `@oxdeai/langgraph/native` entry point registers
+LangChain v1 `wrapToolCall` middleware. Verification stays local and fail-closed.
 
 ---
 
@@ -20,7 +21,7 @@ persistence, fail-closed behavior - happens inside `@oxdeai/guard`.
 
 ## Integration level
 
-This package is a **shape adapter**, not a native LangGraph integration:
+The root entry point remains a **shape adapter**:
 
 - It does not depend on or import LangGraph. Its input is a plain object with the LangGraph tool-call fields
   (`{ name, args, id }`).
@@ -31,7 +32,7 @@ This package is a **shape adapter**, not a native LangGraph integration:
 - [`examples/langgraph`](https://github.com/oxdeai/oxdeai/tree/main/examples/langgraph) runs a real
   `@langchain/langgraph` `StateGraph` to propose tool calls, then enforces them with this adapter in
   application code after the graph returns. It does not use a LangGraph `ToolNode` or any LangGraph hook.
-- No native LangGraph enforcement integration is published.
+- The new native path is described below; this does not change the root API.
 
 ---
 
@@ -208,14 +209,16 @@ boundary rejection produces no decision record.
 
 ## Architecture boundary
 
-This package is a **thin binding only**. Do not add:
+The root shape adapter is a **thin binding only**. Do not add:
 
 - Authorization logic
 - Policy evaluation logic
 - `verifyAuthorization` calls
 - Runtime security semantics beyond the ToolCall → ProposedAction mapping
 
-All of that lives in `@oxdeai/guard`.
+All of that lives in `@oxdeai/guard`. The additive native entry point only
+registers the framework hook, binds verified dispatch and bounds its wait; it
+does not implement policy, signatures, state verification or replay logic.
 
 ---
 
@@ -247,3 +250,79 @@ and [`docs/testing/delegation-pbt.md`](../../docs/testing/delegation-pbt.md).
 - [Root README](https://github.com/oxdeai/oxdeai/blob/main/README.md)
 
 The execution-binding contract requires `@oxdeai/guard ^2.0.5`. Framework identifiers are captured once during translation. Top-level framework getters and Proxies may run during translation; only the constructed action is subject to Guard plain-data validation.
+
+
+## Native LangChain v1 middleware
+
+```ts
+import { createAgent } from "langchain";
+import { createLangChainMiddleware } from "@oxdeai/langgraph/native";
+
+const oxdeai = createLangChainMiddleware({
+  engine, agentId: "gpu-agent-1", trustedKeySets: [myKeySet],
+  getState, setState, replayStore,
+  authorizationTimeoutMs: 10_000,
+});
+const agent = createAgent({ model, tools, middleware: [otherMiddleware, oxdeai] });
+```
+
+Install `langchain` to use this optional subpath. Tested with exact
+`langchain@1.6.10`, `@langchain/core@1.5.2` and transitive LangGraph `1.7.7`;
+peer range `~1.6.10`. A range is not evidence for every version in that range.
+The root shape adapter still does not import LangChain. Its existing example
+and API are unchanged. A clean-clone, no-key command is in
+[`examples/langchain-native`](../../examples/langchain-native/README.md).
+
+Register OxDeAI **last / innermost** among wrap middleware. LangChain's first
+wrapper wraps the rest. The native hook captures tool identity, delegates policy
+and binding to the existing guard, then hands the framework a new tool call
+whose name and deeply frozen args come from the guard's verified snapshot.
+An outer middleware changing the original object while authorization waits
+cannot change those values. Changes *before* authorization are evaluated as the
+new proposal, not ignored. No core or wire-format changes are made.
+
+### Native boundary and limits
+
+- Real `createAgent` integration tests observe protected tool effects on ALLOW,
+  DENY, errors, timeout, mutation, replay and state mismatch. On the pinned
+  framework, middleware errors escape agent invocation by default, rather than
+  becoming ordinary tool-error messages. An outer error handler can choose to
+  continue, but cannot cause this hook to call the protected handler on denial.
+- A positive authorization deadline defaults to 10 seconds (maximum
+  2147483647 ms). Expiry blocks dispatch even if pending guard work later
+  completes. This is **not cancellation of the underlying guard I/O**: a late
+  completion may consume an authorization or commit policy state. It never
+  undoes those records. The timer stops at dispatch; a slow or failed effect is
+  not misreported as a pre-execution timeout. Reconcile uncertain effects.
+- Requires a matching, local invokable tool. Hosted/provider-side tools do not
+  pass through this local boundary. Unknown/non-invokable tools fail closed.
+  Tool implementations, schemas (including transforms/defaults), model and
+  middleware configuration are trusted deployment code. The verified args still
+  pass through the tool schema inside the LangChain handler. Transforms, defaults
+  and coercion can therefore make the tool receive values other than those
+  authorized. Use **non-transforming schemas for protected tools**. Behavior
+  reading ambient state can also change business meaning; validate that executed
+  effects match the authorized args.
+- Nothing enforces middleware placement automatically. A later/inner mutator,
+  direct tool invocation, another graph, subprocess, hosted tool or malicious
+  same-process code bypasses this boundary. Protect effect credentials/endpoints
+  separately where non-bypassability is required. This is not a sandbox.
+- Normalization defaults cost to zero and infers action type from the name.
+  Deploy a custom `mapActionToIntent` for economic amounts; preserve all binding
+  fields, including an args digest covering `operation_id`. A mapper that drops
+  args defeats that binding. No authenticated principal, `intent.tool` or depth
+  is invented; the existing declared trust profile still applies.
+- Each `auth_id` is single-use, not a business idempotency key. Two independently
+  valid authorizations can produce two effects for the same business operation.
+  Put `operation_id` **inside tool args** and check it atomically with the effect
+  inside the tool, after authorization. Identical business args with different
+  bound operation IDs represent distinct operations. Never mark an operation
+  completed in outer middleware before authorization succeeds.
+- Native middleware does not retry effects. Outer retry middleware or a model's
+  next proposal may reauthorize; use durable replay storage plus application
+  idempotency and reconciliation as appropriate. In-memory examples do not
+  establish production durability, cross-process atomicity or exactly-once work.
+
+The operation matrix proves both the unguarded two-effect case (two distinct
+`auth_id`s each consumed once) and guarded one-effect case; it does not claim
+cross-authorization duplicate prevention as a protocol guarantee.
