@@ -540,6 +540,8 @@ Wire-encoding separation fixtures are committed as `docs/spec/test-vectors/autho
 
 Overlapping-defect fixtures are committed as `docs/spec/test-vectors/authorization-precedence-v1.json`, generated reproducibly by `scripts/repro/authorization-precedence-fixtures.mjs` (same test key, `node:crypto` only). Each case combines two or more defects. Its `expected.determining_code` is fixed by the step order of `verification-v1.md` §5, and its `expected.step` names the deciding step.
 
+Step-pair fixtures are committed as `docs/spec/test-vectors/authorization-precedence-pairs-v1.json`, generated reproducibly by `scripts/repro/authorization-precedence-pairs-fixtures.mjs` (same test key, `node:crypto` only), and asserted by `packages/core/src/test/verify.authorization-precedence-pairs.test.ts`. They fix the determining code of the step pairs 2/4, 4/6, 6/7, 7/8, 7/9, 9/10 and 11/12, the single-defect determining steps 1, 3 and 16, the boundary `now == expiry`, and the flat signature shape (`expiry` and `expires_at` aliasing). The step-16 case reads its consumed set from the `consumedAuthIds` option.
+
 | Vector | Proves |
 |---|---|
 | `w-001` / `w-003` | Valid Core-native / Sift-compatible baselines |
