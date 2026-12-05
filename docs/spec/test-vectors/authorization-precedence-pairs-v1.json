@@ -1,0 +1,493 @@
+{
+  "version": 1,
+  "note": "TEST KEY ONLY - never funded. Step-pair precedence corpus (#448). expected.determining_code is the code of the first failing step of verification-v1.md §5 (expected.step); a null determining_code with status \"ok\" is an accepted artifact. Conformance compares the verdict and the determining code only (verification-v1.md §9.1). options are merged over verifier_options; a null value removes the option. consumedAuthIds is the consumed auth_id set used by step 16 (ps-16); it is named consumedAuthIds, not consumed_auth_ids, to match verifyAuthorization.",
+  "verifier_options": {
+    "now": 1730000010,
+    "mode": "strict",
+    "requireSignatureVerification": true,
+    "expectedIssuer": "oxdeai.policy-engine",
+    "expectedAudience": "merchant-gateway",
+    "trustedKeySets": [
+      {
+        "issuer": "oxdeai.policy-engine",
+        "version": "1",
+        "keys": [
+          {
+            "kid": "2026-01",
+            "alg": "Ed25519",
+            "public_key": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAWiMMGTYK7zzHwZXLzDpCshxAH6Lgx8gVsJaixePuY7g=\n-----END PUBLIC KEY-----\n"
+          }
+        ]
+      }
+    ]
+  },
+  "vectors": [
+    {
+      "id": "pp-2-4",
+      "description": "Unknown top-level field (step 2) and decision DENY (step 4)",
+      "defects": [
+        "unknown-field",
+        "decision-invalid"
+      ],
+      "artifact": {
+        "auth_id": "2222222222222222222222222222222222222222222222222222222222222222",
+        "issuer": "oxdeai.policy-engine",
+        "audience": "merchant-gateway",
+        "decision": "DENY",
+        "intent_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "state_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "policy_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "issued_at": 1730000000,
+        "expiry": 1730000060,
+        "alg": "Ed25519",
+        "kid": "2026-01",
+        "memo": "x",
+        "signature": {
+          "alg": "Ed25519",
+          "kid": "2026-01",
+          "sig": "5vw6CVwGA9pn9FZ8WR3gql7ZeVtDyfgtacYxRKxj60T1TSFDIijG9oVwIJVh2z1GH1EuCBMkGqIro+uVUeu9Dw=="
+        }
+      },
+      "options": {},
+      "expected": {
+        "status": "invalid",
+        "step": 2,
+        "determining_code": "AUTH_SIGNATURE_INVALID"
+      }
+    },
+    {
+      "id": "pp-4-6",
+      "description": "decision DENY (step 4) and issuer differs from expectedIssuer (step 6)",
+      "defects": [
+        "decision-invalid",
+        "issuer-mismatch"
+      ],
+      "artifact": {
+        "auth_id": "4444444444444444444444444444444444444444444444444444444444444444",
+        "issuer": "other.issuer",
+        "audience": "merchant-gateway",
+        "decision": "DENY",
+        "intent_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "state_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "policy_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "issued_at": 1730000000,
+        "expiry": 1730000060,
+        "alg": "Ed25519",
+        "kid": "2026-01",
+        "signature": {
+          "alg": "Ed25519",
+          "kid": "2026-01",
+          "sig": "z4k3LSPygkQaDPpbmlMBS4nNebkaBzb4J/zMKMqI7yr3bKYTwuLtA4UjC6O9HUazs1l5AJMfrVV/cvKKWB/RAQ=="
+        }
+      },
+      "options": {},
+      "expected": {
+        "status": "invalid",
+        "step": 4,
+        "determining_code": "AUTH_DECISION_INVALID"
+      }
+    },
+    {
+      "id": "pp-6-7",
+      "description": "Issuer differs from expectedIssuer (step 6) and issuer/policy pair not trusted (step 7)",
+      "defects": [
+        "issuer-mismatch",
+        "authority-not-authorized"
+      ],
+      "artifact": {
+        "auth_id": "6666666666666666666666666666666666666666666666666666666666666666",
+        "issuer": "other.issuer",
+        "audience": "merchant-gateway",
+        "decision": "ALLOW",
+        "intent_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "state_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "policy_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "issued_at": 1730000000,
+        "expiry": 1730000060,
+        "alg": "Ed25519",
+        "kid": "2026-01",
+        "signature": {
+          "alg": "Ed25519",
+          "kid": "2026-01",
+          "sig": "UH6ptB9AV01RyuZhtE8yeFmhyUHNXE+3MI9o3xy+kxt5dUZELLVrdzIDZfRuhbfPkWro/W9C6tupEy9KZPIjCQ=="
+        }
+      },
+      "options": {
+        "trustedAuthorizationAuthorities": [
+          {
+            "issuer": "oxdeai.policy-engine",
+            "policyId": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+          }
+        ]
+      },
+      "expected": {
+        "status": "invalid",
+        "step": 6,
+        "determining_code": "AUTH_ISSUER_MISMATCH"
+      }
+    },
+    {
+      "id": "pp-7-8",
+      "description": "Issuer/policy pair not trusted (step 7) and unknown kid (step 8)",
+      "defects": [
+        "authority-not-authorized",
+        "kid-unknown"
+      ],
+      "artifact": {
+        "auth_id": "7777777777777777777777777777777777777777777777777777777777777777",
+        "issuer": "oxdeai.policy-engine",
+        "audience": "merchant-gateway",
+        "decision": "ALLOW",
+        "intent_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "state_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "policy_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "issued_at": 1730000000,
+        "expiry": 1730000060,
+        "alg": "Ed25519",
+        "kid": "k-unknown",
+        "signature": {
+          "alg": "Ed25519",
+          "kid": "k-unknown",
+          "sig": "dAPNkPiTomJgO9LCO2qjSF4xSEMzuBqxsEuOf74qaaGqSczKyVl/7TyRnIIme8f2ycgTr/0yNc1vnbahB7dYCQ=="
+        }
+      },
+      "options": {
+        "trustedAuthorizationAuthorities": [
+          {
+            "issuer": "oxdeai.policy-engine",
+            "policyId": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+          }
+        ]
+      },
+      "expected": {
+        "status": "invalid",
+        "step": 7,
+        "determining_code": "AUTH_ISSUER_POLICY_NOT_AUTHORIZED"
+      }
+    },
+    {
+      "id": "pp-7-9",
+      "description": "Issuer/policy pair not trusted (step 7) and key outside its validity window (step 9)",
+      "defects": [
+        "authority-not-authorized",
+        "key-inactive"
+      ],
+      "artifact": {
+        "auth_id": "9999999999999999999999999999999999999999999999999999999999999999",
+        "issuer": "oxdeai.policy-engine",
+        "audience": "merchant-gateway",
+        "decision": "ALLOW",
+        "intent_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "state_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "policy_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "issued_at": 1730000000,
+        "expiry": 1730000060,
+        "alg": "Ed25519",
+        "kid": "2026-01",
+        "signature": {
+          "alg": "Ed25519",
+          "kid": "2026-01",
+          "sig": "OPk4rTQHDrQ7EHdIIA+uYsUrx4yh+z4OQod00YTDF8bQ8Gfv313cN4GXrQmqPTxx8ZKCSztf8b3B+82ETofKDw=="
+        }
+      },
+      "options": {
+        "trustedAuthorizationAuthorities": [
+          {
+            "issuer": "oxdeai.policy-engine",
+            "policyId": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+          }
+        ],
+        "trustedKeySets": [
+          {
+            "issuer": "oxdeai.policy-engine",
+            "version": "1",
+            "keys": [
+              {
+                "kid": "2026-01",
+                "alg": "Ed25519",
+                "public_key": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAWiMMGTYK7zzHwZXLzDpCshxAH6Lgx8gVsJaixePuY7g=\n-----END PUBLIC KEY-----\n",
+                "not_after": 1730000005
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "status": "invalid",
+        "step": 7,
+        "determining_code": "AUTH_ISSUER_POLICY_NOT_AUTHORIZED"
+      }
+    },
+    {
+      "id": "pp-9-10",
+      "description": "Key outside its validity window (step 9) and tampered signature (step 10)",
+      "defects": [
+        "key-inactive",
+        "signature-invalid"
+      ],
+      "artifact": {
+        "auth_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "issuer": "oxdeai.policy-engine",
+        "audience": "merchant-gateway",
+        "decision": "ALLOW",
+        "intent_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "state_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "policy_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "issued_at": 1730000000,
+        "expiry": 1730000060,
+        "alg": "Ed25519",
+        "kid": "2026-01",
+        "signature": {
+          "alg": "Ed25519",
+          "kid": "2026-01",
+          "sig": "Af5eRVCul7WkikwUdXybaEWgAYBmt3ILlpyPIF94+Y40eCWNdGZuTgWRC+jMfKQrZ9DSeBrsBrqMi6C7fiLnAw=="
+        }
+      },
+      "options": {
+        "trustedKeySets": [
+          {
+            "issuer": "oxdeai.policy-engine",
+            "version": "1",
+            "keys": [
+              {
+                "kid": "2026-01",
+                "alg": "Ed25519",
+                "public_key": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAWiMMGTYK7zzHwZXLzDpCshxAH6Lgx8gVsJaixePuY7g=\n-----END PUBLIC KEY-----\n",
+                "not_after": 1730000005
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "status": "invalid",
+        "step": 9,
+        "determining_code": "AUTH_KEY_INACTIVE"
+      }
+    },
+    {
+      "id": "pp-11-12",
+      "description": "now >= expiry (step 11) and issued_at beyond the future skew (step 12)",
+      "defects": [
+        "expired",
+        "issued-at-implausible"
+      ],
+      "artifact": {
+        "auth_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "issuer": "oxdeai.policy-engine",
+        "audience": "merchant-gateway",
+        "decision": "ALLOW",
+        "intent_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "state_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "policy_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "issued_at": 1730100010,
+        "expiry": 1729999960,
+        "alg": "Ed25519",
+        "kid": "2026-01",
+        "signature": {
+          "alg": "Ed25519",
+          "kid": "2026-01",
+          "sig": "ecBDQUNIGCT9/XLS0utlaOlsLozNLBFL1HapqNlS6S12zsaDFlQSJRWehWpVXeL+4jZAI6CeakBknSk3PI6qCw=="
+        }
+      },
+      "options": {},
+      "expected": {
+        "status": "invalid",
+        "step": 11,
+        "determining_code": "AUTH_EXPIRED"
+      }
+    },
+    {
+      "id": "ps-1",
+      "description": "Artifact is a JSON array, not an object",
+      "defects": [
+        "artifact-not-object"
+      ],
+      "artifact": [],
+      "options": {},
+      "expected": {
+        "status": "invalid",
+        "step": 1,
+        "determining_code": "AUTH_MISSING_FIELD"
+      }
+    },
+    {
+      "id": "ps-3",
+      "description": "auth_id is not NFC-normalized (decomposed e + combining acute)",
+      "defects": [
+        "auth-id-noncanonical"
+      ],
+      "artifact": {
+        "auth_id": "éééééééééééééééééééééééééééééééé",
+        "issuer": "oxdeai.policy-engine",
+        "audience": "merchant-gateway",
+        "decision": "ALLOW",
+        "intent_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "state_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "policy_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "issued_at": 1730000000,
+        "expiry": 1730000060,
+        "alg": "Ed25519",
+        "kid": "2026-01",
+        "signature": {
+          "alg": "Ed25519",
+          "kid": "2026-01",
+          "sig": "Xd25bZGZaZwBE65Z6d02pDxdj3Q9NcVTK0utGM2mgcFlYGFJz6QyYqveFff3SlByM6UfYRRz/5EJZIYkBsizBw=="
+        }
+      },
+      "options": {},
+      "expected": {
+        "status": "invalid",
+        "step": 3,
+        "determining_code": "AUTH_ID_NONCANONICAL"
+      }
+    },
+    {
+      "id": "ps-16",
+      "description": "Valid artifact whose auth_id is already in the consumed set",
+      "defects": [
+        "replayed"
+      ],
+      "artifact": {
+        "auth_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "issuer": "oxdeai.policy-engine",
+        "audience": "merchant-gateway",
+        "decision": "ALLOW",
+        "intent_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "state_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "policy_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "issued_at": 1730000000,
+        "expiry": 1730000060,
+        "alg": "Ed25519",
+        "kid": "2026-01",
+        "signature": {
+          "alg": "Ed25519",
+          "kid": "2026-01",
+          "sig": "87cMTeifpSh9YkBf3OtFe1TdLm373x7l/pCvlYUFQre4Ct5qlEefC5SC889O9z9J44V7paol6ySoDOxyZz15Bw=="
+        }
+      },
+      "options": {
+        "consumedAuthIds": [
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      "expected": {
+        "status": "invalid",
+        "step": 16,
+        "determining_code": "AUTH_REPLAY"
+      }
+    },
+    {
+      "id": "ps-now-eq-expiry",
+      "description": "now equals expiry",
+      "defects": [
+        "expired-at-boundary"
+      ],
+      "artifact": {
+        "auth_id": "5555555555555555555555555555555555555555555555555555555555555555",
+        "issuer": "oxdeai.policy-engine",
+        "audience": "merchant-gateway",
+        "decision": "ALLOW",
+        "intent_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "state_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "policy_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "issued_at": 1730000000,
+        "expiry": 1730000010,
+        "alg": "Ed25519",
+        "kid": "2026-01",
+        "signature": {
+          "alg": "Ed25519",
+          "kid": "2026-01",
+          "sig": "Qe2iYauEceaSko7J4Jmqr/gLHdR8rr4i4x+2T51qxdxWr0CzCbxz2uAwvinX5AYbJo12K9aqS8mHlpfN0VTACA=="
+        }
+      },
+      "options": {},
+      "expected": {
+        "status": "invalid",
+        "step": 11,
+        "determining_code": "AUTH_EXPIRED"
+      }
+    },
+    {
+      "id": "pf-alias-differs",
+      "description": "Flat shape: expiry valid, expires_at present and different",
+      "defects": [
+        "expires-at-differs"
+      ],
+      "artifact": {
+        "auth_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "issuer": "oxdeai.policy-engine",
+        "audience": "merchant-gateway",
+        "decision": "ALLOW",
+        "intent_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "state_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "policy_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "issued_at": 1730000000,
+        "expiry": 1730000060,
+        "alg": "Ed25519",
+        "kid": "2026-01",
+        "expires_at": 1730000061,
+        "signature": "87cMTeifpSh9YkBf3OtFe1TdLm373x7l/pCvlYUFQre4Ct5qlEefC5SC889O9z9J44V7paol6ySoDOxyZz15Bw=="
+      },
+      "options": {},
+      "expected": {
+        "status": "invalid",
+        "step": 5,
+        "determining_code": "AUTH_SIGNATURE_INVALID"
+      }
+    },
+    {
+      "id": "pf-expires-at-only",
+      "description": "Flat shape: expires_at only, no expiry",
+      "defects": [
+        "expiry-absent"
+      ],
+      "artifact": {
+        "auth_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "issuer": "oxdeai.policy-engine",
+        "audience": "merchant-gateway",
+        "decision": "ALLOW",
+        "intent_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "state_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "policy_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "issued_at": 1730000000,
+        "alg": "Ed25519",
+        "kid": "2026-01",
+        "expires_at": 1730000060,
+        "signature": "wvgWS9voFWIp0P+4P/bb98I+XsXAuDpC/9B10tOA4BTUX69cvNAYxZO6zA8ljpkY5YN0+Wi6TzKRNa8BZ0hLAA=="
+      },
+      "options": {},
+      "expected": {
+        "status": "invalid",
+        "step": 5,
+        "determining_code": "AUTH_MISSING_FIELD"
+      }
+    },
+    {
+      "id": "pf-alias-equal",
+      "description": "Flat shape: expires_at equal to expiry",
+      "defects": [],
+      "artifact": {
+        "auth_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "issuer": "oxdeai.policy-engine",
+        "audience": "merchant-gateway",
+        "decision": "ALLOW",
+        "intent_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "state_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "policy_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "issued_at": 1730000000,
+        "expiry": 1730000060,
+        "alg": "Ed25519",
+        "kid": "2026-01",
+        "expires_at": 1730000060,
+        "signature": "87cMTeifpSh9YkBf3OtFe1TdLm373x7l/pCvlYUFQre4Ct5qlEefC5SC889O9z9J44V7paol6ySoDOxyZz15Bw=="
+      },
+      "options": {},
+      "expected": {
+        "status": "ok",
+        "step": null,
+        "determining_code": null
+      }
+    }
+  ]
+}
