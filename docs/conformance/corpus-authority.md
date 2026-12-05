@@ -143,6 +143,8 @@ Representation: `docs/spec/test-vectors/canonicalization-v1.json` (authoritative
 
 Authority: [docs/spec/test-vectors/authorization-v1.json](../../docs/spec/test-vectors/authorization-v1.json). Status: **normative**.
 
+Change history: [docs/spec/test-vectors/CHANGELOG.md](../../docs/spec/test-vectors/CHANGELOG.md) records corrections to this locked corpus.
+
 Scope: Locked AuthorizationV1 standalone verification cases; distinct from package verifier corpora. Governing specification: [docs/spec/artifacts/authorization-v1.md](../../docs/spec/artifacts/authorization-v1.md).
 
 Representation: `docs/spec/test-vectors/authorization-v1.json` (authoritative), 12 IDs: `auth-allow-valid`, `auth-expired`, `auth-intent-mismatch`, `auth-intent-action-match-1`, `auth-expiry-wins-over-expires-at`, `pb-trust-oxdeai-key-allow`, `pb-trust-provider-key-rejected`, `auth-invalid-signature`, `sb-auth-allow-valid`, `sb-auth-state-mismatch`, `pep-auth-forged`, `sb-auth-missing-state-hash`.
