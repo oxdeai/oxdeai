@@ -297,9 +297,12 @@ new proposal, not ignored. No core or wire-format changes are made.
 - Requires a matching, local invokable tool. Hosted/provider-side tools do not
   pass through this local boundary. Unknown/non-invokable tools fail closed.
   Tool implementations, schemas (including transforms/defaults), model and
-  middleware configuration are trusted deployment code. Schema coercion or
-  behavior reading ambient state can change business meaning; keep these
-  deterministic and validate that executed effects match the authorized args.
+  middleware configuration are trusted deployment code. The verified args still
+  pass through the tool schema inside the LangChain handler. Transforms, defaults
+  and coercion can therefore make the tool receive values other than those
+  authorized. Use **non-transforming schemas for protected tools**. Behavior
+  reading ambient state can also change business meaning; validate that executed
+  effects match the authorized args.
 - Nothing enforces middleware placement automatically. A later/inner mutator,
   direct tool invocation, another graph, subprocess, hosted tool or malicious
   same-process code bypasses this boundary. Protect effect credentials/endpoints
