@@ -410,7 +410,55 @@ describe("LGF Frappe PEP boundary", () => {
     assert.equal(typeof auth.intent_hash, "string");
   });
 
-  // ── 12. /healthz returns healthy ───────────────────────────────────────────
+  // ── 12. DENY: canonicalization failure on /authorize ───────────────────────
+
+  for (const [label, extraParam] of [
+    ["float param (FLOAT_NOT_ALLOWED)", { n: 1.5 }],
+    ["invalid timestamp param (INVALID_TIMESTAMP)", { ts: "abc" }],
+  ] as const) {
+    test(`DENY: /authorize rejects canonicalization failure (${label}) with 403 and emits DecisionLog`, async () => {
+      h.resetFrappe();
+      const envelope = makeEnvelope({ priority: "Low" });
+      envelope.action.params = { ...envelope.action.params, ...extraParam };
+
+      const logged: string[] = [];
+      const originalLog = console.log;
+      console.log = (...args: unknown[]) => {
+        logged.push(args.map(String).join(" "));
+      };
+
+      let result: { status: number; body: unknown };
+      try {
+        result = await postJson(`${h.baseUrl}/authorize`, envelope);
+      } finally {
+        console.log = originalLog;
+      }
+
+      assert.equal(result.status, 403, `Expected 403, got ${result.status}`);
+      const body = result.body as Record<string, unknown>;
+      assert.equal(body["ok"], false);
+      assert.equal(body["decision"], "DENY");
+      assert.equal(body["mode"], "enforce");
+      assert.equal(body["reason"], "CANONICALIZATION_FAILED");
+      assert.equal(body["authorization"], undefined, "No authorization artifact on DENY");
+      assert.equal(h.frappeCallCount(), 0, "Frappe must not be called");
+
+      assert.equal(logged.length, 1, "Must emit exactly one DecisionLog entry");
+      const entry = JSON.parse(logged[0]) as Record<string, unknown>;
+      assert.equal(entry["action"], "frappe.helpdesk.create_ticket");
+      assert.equal(entry["expected_audience"], "PEP-frappe.lgf.oxdeai.dev");
+      assert.equal(entry["auth_id"], null);
+      assert.equal(entry["intent_hash"], null);
+      assert.equal(entry["policy_id"], POLICY_ID);
+      assert.equal(entry["mode"], "enforce");
+      assert.equal(entry["decision"], "DENY");
+      assert.equal(entry["reason"], "CANONICALIZATION_FAILED");
+      assert.equal(entry["executed"], false);
+      assert.equal(entry["frappe_ticket_id"], null);
+    });
+  }
+
+  // ── 13. /healthz returns healthy ───────────────────────────────────────────
 
   test("healthz returns healthy status", async () => {
     const res = await fetch(`${h.baseUrl}/healthz`);
@@ -421,7 +469,7 @@ describe("LGF Frappe PEP boundary", () => {
     assert.equal(body["mode"], "enforce");
   });
 
-  // ── 13. DENY: oversized request body ──────────────────────────────────────
+  // ── 14. DENY: oversized request body ──────────────────────────────────────
 
   test("DENY: oversized request body is rejected", async () => {
     h.resetFrappe();

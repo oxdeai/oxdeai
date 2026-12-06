@@ -28,6 +28,35 @@ function parseEnvelope(body: unknown): ActionEnvelope | null {
   return body as ActionEnvelope;
 }
 
+function denyResult(
+  status: number,
+  correlationId: string,
+  reason: string,
+  config: PepConfig,
+  action: string,
+  intentHash: string | null,
+  now: number,
+): { status: number; body: PepResponse; log: DecisionLog } {
+  return {
+    status,
+    body: { ok: false, decision: "DENY", mode: config.mode, reason },
+    log: {
+      correlation_id: correlationId,
+      action,
+      expected_audience: config.expectedAudience,
+      auth_id: null,
+      intent_hash: intentHash,
+      policy_id: POLICY_ID,
+      mode: config.mode,
+      decision: "DENY",
+      reason,
+      executed: false,
+      frappe_ticket_id: null,
+      timestamp: new Date(now * 1000).toISOString(),
+    },
+  };
+}
+
 export function handleAuthorize(config: PepConfig) {
   return (body: unknown): { status: number; body: PepResponse; log: DecisionLog } => {
     const correlationId = randomUUID();
@@ -35,50 +64,36 @@ export function handleAuthorize(config: PepConfig) {
 
     const envelope = parseEnvelope(body);
     if (!envelope) {
-      const log: DecisionLog = {
-        correlation_id: correlationId,
-        action: "unknown",
-        expected_audience: config.expectedAudience,
-        auth_id: null,
-        intent_hash: null,
-        policy_id: POLICY_ID,
-        mode: config.mode,
-        decision: "DENY",
-        reason: "INVALID_ENVELOPE",
-        executed: false,
-        frappe_ticket_id: null,
-        timestamp: new Date(now * 1000).toISOString(),
-      };
-      return {
-        status: 400,
-        body: { ok: false, decision: "DENY", mode: config.mode, reason: "INVALID_ENVELOPE" },
-        log,
-      };
+      return denyResult(400, correlationId, "INVALID_ENVELOPE", config, "unknown", null, now);
     }
 
-    const intentHash = sha256HexFromJson(envelope.action);
+    let intentHash: string;
+    try {
+      intentHash = sha256HexFromJson(envelope.action);
+    } catch {
+      return denyResult(
+        403,
+        correlationId,
+        "CANONICALIZATION_FAILED",
+        config,
+        envelope.action.tool,
+        null,
+        now,
+      );
+    }
+
     const policyResult = evaluatePolicy(envelope);
 
     if (policyResult.decision === "DENY") {
-      const log: DecisionLog = {
-        correlation_id: correlationId,
-        action: envelope.action.tool,
-        expected_audience: config.expectedAudience,
-        auth_id: null,
-        intent_hash: intentHash,
-        policy_id: POLICY_ID,
-        mode: config.mode,
-        decision: "DENY",
-        reason: policyResult.reason,
-        executed: false,
-        frappe_ticket_id: null,
-        timestamp: new Date(now * 1000).toISOString(),
-      };
-      return {
-        status: 403,
-        body: { ok: false, decision: "DENY", mode: config.mode, reason: policyResult.reason },
-        log,
-      };
+      return denyResult(
+        403,
+        correlationId,
+        policyResult.reason,
+        config,
+        envelope.action.tool,
+        intentHash,
+        now,
+      );
     }
 
     const stateHash = sha256HexFromJson({});
