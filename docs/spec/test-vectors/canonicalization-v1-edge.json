@@ -1,0 +1,70 @@
+[
+  {
+    "id": "edge-v1-utf8-byte-order-ff61-vs-10000",
+    "description": "UTF-8 byte-order key sorting: U+FF61 (0xEF 0xBD 0xA1) sorts before U+10000 (0xF0 0x90 0x80 0x80), opposite to UTF-16 code-unit order",
+    "status": "ok",
+    "input": {
+      "\uD800\uDC00": 2,
+      "\uFF61": 1
+    },
+    "expected_canonical_json": "{\"｡\":1,\"𐀀\":2}",
+    "expected_sha256": "7d223b709a32f962124f12bdf9987354d5fa7b9ea0d0191b99f213adfa018099"
+  },
+  {
+    "id": "edge-v2-utf8-byte-order-e000-vs-10000",
+    "description": "UTF-8 byte-order key sorting: U+E000 (0xEE 0x80 0x80) sorts before U+10000 (0xF0 0x90 0x80 0x80), opposite to UTF-16 code-unit order",
+    "status": "ok",
+    "input": {
+      "\uD800\uDC00": 2,
+      "\uE000": 1
+    },
+    "expected_canonical_json": "{\"\":1,\"𐀀\":2}",
+    "expected_sha256": "8706b5798a29d65739b3d1bbb1d009f87d005c71c8130c5353c4990c15ddfec8"
+  },
+  {
+    "id": "edge-i1-unsafe-positive-integer",
+    "description": "positive unsafe integer (2^53) as JSON number must fail with UNSAFE_INTEGER_NUMBER",
+    "status": "error",
+    "input": {
+      "amount": 9007199254740992
+    },
+    "expected_error": "UNSAFE_INTEGER_NUMBER"
+  },
+  {
+    "id": "edge-i2-unsafe-negative-integer",
+    "description": "negative unsafe integer (-2^53) as JSON number must fail with UNSAFE_INTEGER_NUMBER",
+    "status": "error",
+    "input": {
+      "amount": -9007199254740992
+    },
+    "expected_error": "UNSAFE_INTEGER_NUMBER"
+  },
+  {
+    "id": "edge-i3-duplicate-key-after-nfc",
+    "description": "distinct raw keys that collide after Unicode NFC normalization must fail with DUPLICATE_KEY",
+    "status": "error",
+    "input": {
+      "e\u0301": 1,
+      "\u00e9": 2
+    },
+    "expected_error": "DUPLICATE_KEY"
+  },
+  {
+    "id": "edge-i4-ts-null-rejected",
+    "description": "null timestamp value for key ts must fail with INVALID_TIMESTAMP",
+    "status": "error",
+    "input": {
+      "ts": null
+    },
+    "expected_error": "INVALID_TIMESTAMP"
+  },
+  {
+    "id": "edge-i5-ts-boolean-rejected",
+    "description": "boolean timestamp value for key ts must fail with INVALID_TIMESTAMP",
+    "status": "error",
+    "input": {
+      "ts": true
+    },
+    "expected_error": "INVALID_TIMESTAMP"
+  }
+]

@@ -37,12 +37,23 @@ This Markdown document is **non-normative** and provided for readability only.
 
 Locked, normative vectors currently published:
 - canonicalization: `canonicalization-v1.json`
+- canonicalization edge cases: `canonicalization-v1-edge.json`
 - authorization: `authorization-v1.json`
 - PEP gateway: `pep-vectors-v1.json`
 - authorization wire encoding: `authorization-wire-encoding-v1.json`
 - authorization verification precedence: `authorization-precedence-v1.json`
 
 Delegation vectors are not yet published; conformance for Delegation remains harness-based until vectors are added.
+
+### 3.2 Canonicalization Edge Corpus and Numbering Notes
+
+- **Locked corpus (`canonicalization-v1.json`)**: Contains the original 11 vectors (`v1`–`v8`, `i1`, `i3`, `i4`). Vector ID `i2` is intentionally absent from `canonicalization-v1.json`; because the corpus is locked, the numbering gap between `i1-float-rejected` and `i3-string-timestamp-rejected` is preserved rather than renumbered.
+- **Edge corpus (`canonicalization-v1-edge.json`)**: Adds normative edge cases without altering the locked 11-vector file:
+  - UTF-8 byte-order key sorting where UTF-16 code-unit order diverges (`U+FF61` vs `U+10000`, `U+E000` vs `U+10000`)
+  - Unsafe integers as JSON numbers (`9007199254740992` and `-9007199254740992` → `UNSAFE_INTEGER_NUMBER`)
+  - Duplicate object keys after Unicode NFC normalization (`"e\u0301"` vs `"\u00e9"` → `DUPLICATE_KEY`)
+  - Non-integer `ts` values (`null`, `true` → `INVALID_TIMESTAMP`)
+- **Parse-level raw-text input form (`input_json`)**: Standard JSON parsers (such as `JSON.parse`) silently overwrite duplicate raw keys and normalize numeric lexemes (`1.0`, `1e2`, `-0`) before canonicalization sees the parsed value. Parse-level rejection vectors (e.g. raw duplicate keys `{"a":1,"a":2}`) therefore require a raw-text `input_json` string field instead of a parsed `input` value, and are deferred pending strict-parser specification.
 
 ---
 

@@ -59,6 +59,33 @@
       "supportFiles": []
     },
     {
+      "id": "docs-canonicalization-v1-edge",
+      "authority": "docs/spec/test-vectors/canonicalization-v1-edge.json",
+      "representations": [
+        {
+          "path": "docs/spec/test-vectors/canonicalization-v1-edge.json",
+          "format": "vectors",
+          "generated": false
+        }
+      ],
+      "status": "normative",
+      "semanticScope": "Additional canonicalization-v1 edge vectors (canonicalization-v1.md §6): UTF-8 byte-order key sorting (non-BMP vs BMP), unsafe integer numbers (±2^53), duplicate keys after NFC normalization, and invalid ts types (null, boolean).",
+      "spec": "docs/spec/core/canonicalization-v1.md",
+      "consumers": [
+        {
+          "representation": "docs/spec/test-vectors/canonicalization-v1-edge.json",
+          "path": "packages/core/src/test/canonicalization.edge.test.ts",
+          "binding": "canonicalization-v1-edge.json",
+          "command": "pnpm --filter @oxdeai/core test",
+          "runtime": "TypeScript",
+          "execution": "default-ci",
+          "role": "verifier",
+          "notes": "Core canonicalJson and sha256HexFromJson over all 7 canonicalization edge cases. TypeScript reference only."
+        }
+      ],
+      "supportFiles": []
+    },
+    {
       "id": "docs-authorization-v1",
       "authority": "docs/spec/test-vectors/authorization-v1.json",
       "representations": [
