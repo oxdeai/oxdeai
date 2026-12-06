@@ -1,10 +1,18 @@
-# OxDeAI 2.0 OpenZeppelin Review Scope
+# OxDeAI 2.0 Independent Security Review Scope
 
-**Status:** Draft — prepared for review scheduling, not yet frozen.
-**Authored against:** `700b7b13ae13740aaeb2e0df1ae187f30087b6b5` (informational reference only; this is *not* `S_freeze` — see §2).
-**Related:** [#254](https://github.com/oxdeai/oxdeai/issues/254) (release gates), `docs/audits/protocol-audit-post-interoperability.md` (prior internal audit, dated 2026-06-04, predates the Tier 1 secure-guard work described here), `docs/audits/2.0-residual-scope.md` (companion residual-risk document).
+**Status:** Draft. Formal independent security review deferred pending funding and reviewer availability.
+**Review provider:** Not confirmed.
+**Authored against:** `700b7b13ae13740aaeb2e0df1ae187f30087b6b5` (historical reference only; this is not `S_freeze`).
+
+This document defines the proposed scope and acceptance criteria for a future independent security review of OxDeAI.
+
+No completed audit, certification, endorsement or independent security assurance is claimed on the basis of this document.
 
 ---
+The technical scope below reflects the original review-planning baseline.
+It must be reconciled with the current protocol specifications,
+implementation, published artifacts and known residual risks before
+`S_freeze` is assigned.
 
 ## 1. Review objective
 
@@ -35,7 +43,7 @@ Rules governing this model:
 
 - The initial review applies to `S_freeze` and only `S_freeze`.
 - Remediation verification applies to `git diff S_freeze..S_fix` — the reviewer re-examines the diff, not the whole tree again, unless the diff's scope requires broader re-reading.
-- Published OxDeAI 2.0 npm artifacts **MUST** be built from `S_fix`, not from any unreviewed commit that lands after it.
+- Any release represented as independently reviewed MUST be built from the exact reviewed and remediation-verified revision.
 - Any code change merged after `S_fix` is **outside** the reviewed release boundary unless it is explicitly submitted for a follow-up review. This applies even to changes that look purely cosmetic.
 - Package/tarball hashes for the candidate 2.0 artifacts (produced via `pnpm pack` per `docs/release/RELEASING.md` and `docs/release/release-checklist.md`) **MUST** be recorded alongside `S_freeze` and again alongside `S_fix`, so the artifact a reviewer signed off on can be distinguished from any other build claiming the same version number. This directly addresses the version-integrity problem already identified in [#254](https://github.com/oxdeai/oxdeai/issues/254): package.json version strings have previously been reused across non-identical trees (e.g., `@oxdeai/guard` was labeled `1.0.3` in Git while npm's last published artifact was `1.0.1`, and `1.0.2`/`1.0.3` were tagged but never published — see `packages/guard/CHANGELOG.md`).
 
@@ -102,7 +110,7 @@ Rules governing this model:
 Review the five framework adapter packages (`packages/langgraph`, `packages/crewai`, `packages/autogen`, `packages/openai-agents`, `packages/openclaw`) **only** for:
 
 - Correct guard configuration forwarding — each adapter's `src/adapter.ts` should delegate all authorization logic to `@oxdeai/guard`'s `OxDeAIGuard` without reimplementing any policy or verification logic. Confirm no adapter contains its own `verifyAuthorization` call, its own replay logic, or its own signature check.
-- Dependency compatibility — each adapter's packed `package.json` should declare `@oxdeai/core`/`@oxdeai/guard` as resolvable semver ranges, not `workspace:*` (see §11 packaging notes; this was a real historical defect in the published 1.0.x line for all five adapters, corrected as part of the pre-freeze work under [#254](https://github.com/oxdeai/oxdeai/issues/254)/#256).
+- Dependency compatibility — each adapter's packed `package.json` should declare `@oxdeai/core`/`@oxdeai/guard` as resolvable semver ranges, not `workspace:*` ( this was a real historical defect in the published 1.0.x line for all five adapters, corrected as part of the pre-freeze work under [#254](https://github.com/oxdeai/oxdeai/issues/254)/#256).
 - Audience/replay/state configuration — confirm each adapter forwards `expectedAudience`, `replayStore`, `onBoundaryEvent`, and `computeStateHash` through to the underlying guard rather than dropping them.
 - Declared provenance/trust profile — each adapter's `README.md` now carries a "Trust profile" section (added as part of the pre-freeze work) stating that agent identity is deployment-fixed (`config.agentId`), not proposer-controlled, but that tool identity and recursion depth are **not** established from a `TrustedExecutionContext` on the adapter path. The reviewer should confirm this stated profile matches what the adapter code actually does.
 - Whether adapter documentation accurately scopes what is trusted vs. declared — see the "Trust profile" sections referenced above, e.g. `packages/langgraph/README.md`.
@@ -294,6 +302,7 @@ See `docs/audits/2.0-residual-scope.md` for the full residual-risk treatment of 
 - New adapters not present in the repository at `S_freeze`.
 - Unrelated product/UI/business logic, including the public website (`website/index.html`).
 - Unpublished roadmap features generally — see `ROADMAP.md` "Planned" and "Planned Later" milestones (v2.7 onward), none of which are implementation claims for this review.
+- Example and demonstration scripts, except when used as reproduction aids for in-scope security properties.
 
 ---
 
@@ -321,8 +330,8 @@ This engagement **MUST** include, in order:
 1. Initial review of `S_freeze`.
 2. Remediation-only changes made in response to findings, producing `S_fix`.
 3. Reviewer verification of `git diff S_freeze..S_fix` — confirming that the diff addresses the findings it claims to address and introduces no new regressions in the reviewed surface.
-4. Explicit confirmation, in writing, of which findings are resolved and which remain unresolved (with severity and rationale) **before** any 2.0 artifact built from `S_fix` is published.
-
+4. Explicit confirmation, in writing, of which findings are resolved and which remain unresolved (with severity and rationale) **before** authorizing the publication of any release represented as independently reviewed.
+If no remediation is required, `S_fix` may equal `S_freeze`, provided that this outcome is explicitly confirmed in the reviewer's written report.
 A generic "audit completed" statement without a stated `S_freeze` SHA, a stated `S_fix` SHA, and an explicit resolved/unresolved finding list is not an acceptable engagement output for this review.
 
 ---
