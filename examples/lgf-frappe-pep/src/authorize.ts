@@ -56,7 +56,32 @@ export function handleAuthorize(config: PepConfig) {
       };
     }
 
-    const intentHash = sha256HexFromJson(envelope.action);
+    let intentHash: string;
+    try {
+      intentHash = sha256HexFromJson(envelope.action);
+    } catch {
+      // Canonicalization rejected the action (e.g. a float or invalid timestamp).
+      // Fail closed with a structured denial, consistent with /execute.
+      const log: DecisionLog = {
+        correlation_id: correlationId,
+        action: envelope.action.tool,
+        expected_audience: config.expectedAudience,
+        auth_id: null,
+        intent_hash: null,
+        policy_id: POLICY_ID,
+        mode: config.mode,
+        decision: "DENY",
+        reason: "CANONICALIZATION_FAILED",
+        executed: false,
+        frappe_ticket_id: null,
+        timestamp: new Date(now * 1000).toISOString(),
+      };
+      return {
+        status: 403,
+        body: { ok: false, decision: "DENY", mode: config.mode, reason: "CANONICALIZATION_FAILED" },
+        log,
+      };
+    }
     const policyResult = evaluatePolicy(envelope);
 
     if (policyResult.decision === "DENY") {
