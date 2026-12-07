@@ -438,6 +438,59 @@ describe("LGF Frappe PEP boundary", () => {
     assert.equal(body["reason"], "BODY_TOO_LARGE");
     assert.equal(h.frappeCallCount(), 0, "Frappe must not be called on oversized body");
   });
+  // ── 14. DENY: non-canonical action with float ("n": 1.5) ──────────────────
+
+  test("DENY: /authorize rejects non-canonical action with float (n: 1.5) as 403 CANONICALIZATION_FAILED", async () => {
+    h.resetFrappe();
+    const base = makeEnvelope({ priority: "Low" });
+    const envelope = {
+      ...base,
+      action: {
+        ...base.action,
+        params: {
+          ...base.action.params,
+          n: 1.5,
+        },
+      },
+    };
+
+    const result = await postJson(`${h.baseUrl}/authorize`, envelope);
+    assert.equal(result.status, 403, `Expected 403, got ${result.status}`);
+
+    const body = result.body as Record<string, unknown>;
+    assert.equal(body["ok"], false);
+    assert.equal(body["decision"], "DENY");
+    assert.equal(body["reason"], "CANONICALIZATION_FAILED");
+    assert.equal(body["authorization"], undefined, "No authorization artifact on DENY");
+    assert.equal(h.frappeCallCount(), 0, "Frappe must not be called on canonicalization failure");
+  });
+
+  // ── 15. DENY: non-canonical action with invalid timestamp ("ts": "abc") ───
+
+  test("DENY: /authorize rejects non-canonical action with invalid timestamp (ts: \"abc\") as 403 CANONICALIZATION_FAILED", async () => {
+    h.resetFrappe();
+    const base = makeEnvelope({ priority: "Low" });
+    const envelope = {
+      ...base,
+      action: {
+        ...base.action,
+        params: {
+          ...base.action.params,
+          ts: "abc",
+        },
+      },
+    };
+
+    const result = await postJson(`${h.baseUrl}/authorize`, envelope);
+    assert.equal(result.status, 403, `Expected 403, got ${result.status}`);
+
+    const body = result.body as Record<string, unknown>;
+    assert.equal(body["ok"], false);
+    assert.equal(body["decision"], "DENY");
+    assert.equal(body["reason"], "CANONICALIZATION_FAILED");
+    assert.equal(body["authorization"], undefined, "No authorization artifact on DENY");
+    assert.equal(h.frappeCallCount(), 0, "Frappe must not be called on canonicalization failure");
+  });
 });
 
 // ─── Observe mode suite ──────────────────────────────────────────────────────
