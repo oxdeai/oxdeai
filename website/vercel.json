@@ -1,5 +1,9 @@
 {
   "buildCommand": null,
   "outputDirectory": ".",
-  "framework": null
+  "framework": null,
+  "git": {
+    "deploymentEnabled": { "*": false, "main": true }
+  },
+  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- ."
 }
