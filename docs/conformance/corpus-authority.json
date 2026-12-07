@@ -180,6 +180,43 @@
       "supportFiles": []
     },
     {
+      "id": "docs-authorization-precedence-pairs-v1",
+      "authority": "docs/spec/test-vectors/authorization-precedence-pairs-v1.json",
+      "representations": [
+        {
+          "path": "docs/spec/test-vectors/authorization-precedence-pairs-v1.json",
+          "format": "vectors",
+          "generated": false
+        }
+      ],
+      "status": "supplemental",
+      "semanticScope": "AuthorizationV1 step-pair precedence (verification-v1.md §5 reference sequence, §9.1 determining code): two-defect pairs 2/4, 4/6, 6/7, 7/8, 7/9, 9/10, 11/12 (SG-020), single-defect steps 1, 3 and 16 (SG-015), now == expiry, and the flat signature shape (G-16). expected.determining_code and expected.step are fixed by step order. Conformance compares the verdict and the determining code only.",
+      "spec": "docs/spec/verification/verification-v1.md",
+      "consumers": [
+        {
+          "representation": "docs/spec/test-vectors/authorization-precedence-pairs-v1.json",
+          "path": "packages/core/src/test/verify.authorization-precedence-pairs.test.ts",
+          "binding": "authorization-precedence-pairs-v1.json",
+          "command": "pnpm --filter @oxdeai/core test",
+          "runtime": "TypeScript",
+          "execution": "default-ci",
+          "role": "verifier",
+          "notes": "Core verifyAuthorization over all 14 cases: verdict, and primaryReasonCode (reportPrimaryReasonCode: true) equal to expected.determining_code (ALLOW cases report no violations). Also asserts byte-identity with the generator. TypeScript reference only."
+        },
+        {
+          "representation": "docs/spec/test-vectors/authorization-precedence-pairs-v1.json",
+          "path": "scripts/repro/authorization-precedence-pairs-fixtures.mjs",
+          "binding": "authorization-precedence-pairs-v1.json",
+          "command": "node scripts/repro/authorization-precedence-pairs-fixtures.mjs --check",
+          "runtime": "JavaScript",
+          "execution": "manual",
+          "role": "maintenance",
+          "notes": "Independent node:crypto-only generator; --check fails on drift, --write regenerates. Drift is enforced in default CI by the Core consumer's byte-identity test. Generation is not verification."
+        }
+      ],
+      "supportFiles": []
+    },
+    {
       "id": "docs-pep-vectors-v1",
       "authority": "docs/spec/test-vectors/pep-vectors-v1.json",
       "representations": [
