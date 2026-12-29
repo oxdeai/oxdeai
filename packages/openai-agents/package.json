@@ -42,12 +42,41 @@
     "@oxdeai/guard": "workspace:^2.0.5"
   },
   "devDependencies": {
-    "@oxdeai/sdk": "workspace:*"
+    "@openai/agents": "0.25.0",
+    "@oxdeai/sdk": "workspace:*",
+    "zod": "4.6.7"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "build": "rm -rf dist && tsc -p tsconfig.json",
     "prepack": "pnpm build",
-    "test": "pnpm build && node --test \"dist/test/adapter.test.js\" \"dist/test/adapter.execution-binding.security.test.js\""
+    "test": "pnpm build && node --test \"dist/test/adapter.test.js\" \"dist/test/adapter.execution-binding.security.test.js\" \"dist/test/native.test.js\"",
+    "example:native": "pnpm build && node examples/native.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./native": {
+      "types": "./dist/native.d.ts",
+      "import": "./dist/native.js",
+      "default": "./dist/native.js"
+    },
+    "./package.json": "./package.json",
+    "./dist/*": "./dist/*"
+  },
+  "peerDependencies": {
+    "@openai/agents": "0.25.0",
+    "zod": "^4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@openai/agents": {
+      "optional": true
+    },
+    "zod": {
+      "optional": true
+    }
   }
 }
