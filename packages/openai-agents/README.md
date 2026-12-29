@@ -1,40 +1,85 @@
 # @oxdeai/openai-agents
-Shape adapter that maps OpenAI Agents SDK-style tool calls to @oxdeai/guard. It does not register with the
-Agents SDK; only calls you route through it are authorized (fail-closed verification).
+
+The root entry point maps an application-supplied call to `@oxdeai/guard` and
+has no SDK runtime dependency. For local functions in the OpenAI Agents SDK,
+register a tool from the optional `@oxdeai/openai-agents/native` entry point.
+
+## Native local function tools
+
+Tested with `@openai/agents@0.25.0` and `zod@4.6.7`. Install both peers in
+the application using the native entry point. Run the [scripted example](https://github.com/oxdeai/oxdeai/blob/main/packages/openai-agents/examples/native.mjs)
+from the root of a clean checkout with the pinned pnpm version.
+
+```sh
+pnpm --filter @oxdeai/openai-agents... install --frozen-lockfile && pnpm --filter '@oxdeai/openai-agents^...' build && pnpm -C packages/openai-agents example:native
+```
+
+A real SDK Runner uses a scripted model and an in-memory ledger. One credit
+allows the first label. The second call returns a denial without writing a
+label. No API key or model service is needed.
+
+```ts
+import { Agent } from "@openai/agents";
+import { createGuardedTool } from "@oxdeai/openai-agents/native";
+import { z } from "zod";
+
+const label = createGuardedTool({
+  agentId: "label-agent", engine, trustedKeySets, getState, setState, replayStore,
+  authorizationTimeoutMs: 10_000,
+}, {
+  name: "provision_label",
+  description: "Create a label",
+  parameters: z.object({ label: z.string() }),
+  estimatedCost: 1,
+  execute: async ({ label }) => createLabel(label),
+});
+const agent = new Agent({ name: "Label agent", tools: [label] });
+```
+
+### What runs at each step
+
+1. The SDK runs a [tool input guardrail](https://openai.github.io/openai-agents-js/guides/guardrails/).
+   It binds the JavaScript `callId` as the intent ID and hashes the exact UTF-8
+   `toolCall.arguments` string into `metadata_hash`. The application supplies the
+   agent ID, fixed cost, schema and handler. Use a synchronous Zod object schema
+   that preserves the input. Coercion, stripped keys and applied defaults that
+   change the parsed JSON are rejected.
+2. OxDeAI makes one decision. A policy DENY returns `rejectContent` with a
+   fixed message. Authorization failures and timeouts trigger `throwException`.
+   A replay refusal or a state version conflict is an authorization failure.
+   The guard consumes the authorization ID and commits the budget before
+   releasing the SDK input check.
+3. The guard waits in `beforeExecute` for the SDK to invoke the same local
+   call in the same run context. The adapter consumes that handoff once,
+   checks name, ID, raw arguments, parsed values, cancellation and expiry,
+   and passes only the verified frozen arguments to the handler. A mismatch
+   at this stage fails the invocation. A handler exception propagates without
+   an automatic retry. An ALLOW decision hook runs after successful execution.
+
+### Limits
+
+- A later guardrail, cancellation or interruption can stop dispatch after
+  budget and replay state were committed. Those reservations remain consumed.
+  The deadline (10 seconds by default) bounds admission through dispatch.
+  It cannot undo an in-flight store write or stop a handler already running.
+  A skipped invocation expires at the deadline while the process is alive.
+- Use one shared, atomic replay store for the replay domain. The example's
+  in-memory store lasts only for this process. Enforce business idempotency
+  at the effect if two independently authorized requests must count as one.
+- Only register local functions created by this factory. Handoffs, hosted
+  tools including hosted MCP, local MCP, `computerTool`, `shellTool`,
+  `applyPatchTool`, `agent.asTool()`, unwrapped handlers and other processes
+  are outside its scope. The application, SDK and callbacks are trusted.
+  Keep pre-approval input checks disabled. Approval/resume, streaming and
+  SDK modes that clone or redact the call are outside the tested contract.
 
 ---
 
-## What this package does
+## Root adapter
 
-OpenAI Agents SDK tool calls (`{ name, input, call_id }`) carry no agent
-identity and use a different shape from OxDeAI's `ProposedAction`. This adapter:
-
-1. Injects `agentId` from config into every call (tool calls carry no agent identity)
-2. Maps `toolCall.input` → `args` (OpenAI uses `input`, not `args`)
-3. Maps `toolCall.call_id` → `context.intent_id` (OpenAI uses `call_id`, not `id`)
-4. Passes the resulting `ProposedAction` to `OxDeAIGuard`
-
-Everything else - policy evaluation, authorization verification, state
-persistence, fail-closed behavior - happens inside `@oxdeai/guard`.
-
----
-
-## Integration level
-
-This package is a **shape adapter**, not a native OpenAI Agents SDK integration:
-
-- It does not depend on or import the OpenAI Agents SDK. Its input is a plain object with the Agents SDK
-  tool-call fields (`{ name, input, call_id }`).
-- It registers no Agents SDK hook, callback, guardrail or middleware. Nothing is intercepted automatically.
-- Enforcement covers only the calls your code passes to the returned guard function, with the tool run
-  inside `execute`. Any other path that runs the tool is not authorized by OxDeAI.
-- Compatibility with a specific Agents SDK release's objects is not tested in this repository.
-- The repository example ([`examples/openai-agents-sdk`](https://github.com/oxdeai/oxdeai/tree/main/examples/openai-agents-sdk))
-  uses Agents SDK-shaped objects without the SDK. `examples/openai-tools` uses the real `openai` package
-  (Chat Completions tool calls), but it calls `@oxdeai/core` directly and does not use this adapter.
-- No native OpenAI Agents SDK enforcement integration is published.
-
----
+The existing root import accepts `{ name, input, call_id }` and authorizes
+only calls routed through the returned guard. The
+[shape example](https://github.com/oxdeai/oxdeai/tree/main/examples/openai-agents-sdk) works without the Agents SDK.
 
 ## Installation
 

@@ -11,6 +11,15 @@ This project follows Semantic Versioning.
 
 ---
 
+## [Unreleased]
+
+### Added
+
+- Optional `@oxdeai/openai-agents/native` entry point for SDK local function
+  tools, tested with `@openai/agents@0.25.0`. An input guardrail binds the raw
+  arguments and a one-use handoff dispatches the verified action. The existing
+  root adapter continues to work without the SDK.
+
 ## [2.0.1] - 2026-11-18
 
 Requires `@oxdeai/guard ^2.0.5`, the Guard release that carries the ACT-1
